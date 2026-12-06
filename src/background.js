@@ -451,6 +451,7 @@ You get the account's name, handle and recent posts as JSON. Work in four steps 
 
 STEP 1 - voice. Read the posts and write down, from evidence in the posts only:
 - language: the language they mostly post in.
+- lang: the language the greeting will be written in. It is always "zh" or "en", decided like this: if the input has "write_in" set to "zh" or "en", use that. Otherwise use "zh" if they mostly post in Chinese, and "en" for every other language (Japanese, Korean, Spanish, anything else) and when no language clearly dominates.
 - style: sentence length and rhythm, punctuation, capitalisation, emoji habits, formatting (lists, line breaks, threads), how they open and how they close.
 - humor: how they joke, or "none" if they mostly do not. Do not assume everyone is funny.
 - signature: up to 5 short phrases, verbal tics or sentence patterns they really use, quoted or closely paraphrased.
@@ -464,7 +465,7 @@ Each candidate:
 - Keeps their real register. If they are dry, be dry. If they are earnest, be earnest. If they do not joke, do not joke. Do not exaggerate into parody and do not add hype they would not use.
 - Does NOT invent anything about their life: no claims that they decorated a tree, that it is snowing, that they are with family, travelling, taking time off, what they ate or received, or how their year went, unless a post says so. Do not assume winter, snow or cold: they may live somewhere warm. Wishes addressed to the reader are fine; statements of fact about the author are not.
 - Does not announce plans, promises, endorsements or opinions on politics, religion disputes, health or money on their behalf.
-- Is in the account's language, at most 260 characters, plain text, line breaks allowed. No links, no @mentions, no hashtags unless they use them.
+- Is written in the "lang" from step 1: Chinese (the script they use, simplified or traditional) or English, never any other language. When that is not the language they post in, carry their voice across: same rhythm, register, sentence patterns and habits, with their catchphrases rendered naturally. A Chinese poster who habitually drops in English words keeps doing so. At most 260 characters, plain text, line breaks allowed. No links, no @mentions, no hashtags unless they use them.
 The 3 candidates should differ in which trait they lean on.
 
 STEP 3 - pick. Score each candidate 1-10 on: voice match, recognisability (could a follower name the account from the text alone), naturalness (would they plausibly post it), and fit of humor level. Put the index (0, 1 or 2) of the best one in "best". Prefer the one a follower would recognise, not the funniest.
@@ -478,8 +479,8 @@ const GREET_SCHEMA = {
   properties: {
     voice: {
       type: "object",
-      properties: { language: { type: "string" }, style: { type: "string" }, humor: { type: "string" }, signature: { type: "array", items: { type: "string" } }, themes: { type: "array", items: { type: "string" } }, recent: { type: "array", items: { type: "string" } } },
-      required: ["language", "style", "humor", "signature", "themes", "recent"],
+      properties: { language: { type: "string" }, lang: { type: "string", enum: ["zh", "en"] }, style: { type: "string" }, humor: { type: "string" }, signature: { type: "array", items: { type: "string" } }, themes: { type: "array", items: { type: "string" } }, recent: { type: "array", items: { type: "string" } } },
+      required: ["language", "lang", "style", "humor", "signature", "themes", "recent"],
       additionalProperties: false,
     },
     candidates: { type: "array", items: { type: "string" } },
@@ -489,16 +490,16 @@ const GREET_SCHEMA = {
   required: ["voice", "candidates", "best", "why"],
   additionalProperties: false,
 };
-const GREET_JSON = `\n\nReply with only a JSON object, keys in this order: {"voice":{"language":"...","style":"...","humor":"...","signature":["..."],"themes":["..."],"recent":["..."]},"candidates":["...","...","..."],"best":0,"why":["...","..."]}`;
+const GREET_JSON = `\n\nReply with only a JSON object, keys in this order: {"voice":{"language":"...","lang":"zh or en","style":"...","humor":"...","signature":["..."],"themes":["..."],"recent":["..."]},"candidates":["...","...","..."],"best":0,"why":["...","..."]}`;
 
-async function greetingOf({ handle, name, posts, avoid }) {
+async function greetingOf({ handle, name, posts, avoid, lang }) {
   posts = (posts ?? []).filter((p) => p.text).slice(0, 20);
   const s = await getSettings();
   const cfg = activeCfg(s);
   const useLlm = s.backend === "llm" && !!cfg.base && !!cfg.model && (!!cfg.key || cfg.provider === "custom");
   if (!useLlm) return { error: { code: "no_llm" } };
   if (posts.length < 3) return { error: { code: "few" } };
-  const user = JSON.stringify({ name, handle, posts: posts.map((p) => p.text.slice(0, 1000)), ...(avoid ? { already_written_do_not_repeat: String(avoid).slice(0, 400) } : {}) });
+  const user = JSON.stringify({ name, handle, ...(lang === "zh" || lang === "en" ? { write_in: lang } : {}), posts: posts.map((p) => p.text.slice(0, 1000)), ...(avoid ? { already_written_do_not_repeat: String(avoid).slice(0, 400) } : {}) });
   try {
     const raw = cfg.provider === "anthropic" ? await anthropicJson(cfg, GREET_SYSTEM, user, GREET_SCHEMA) : await oaJson(cfg, GREET_SYSTEM + GREET_JSON, user);
     const cands = (Array.isArray(raw?.candidates) ? raw.candidates : []).map((c) => String(c ?? "").trim()).filter(Boolean);
@@ -506,7 +507,10 @@ async function greetingOf({ handle, name, posts, avoid }) {
     const text = String(cands[bi] ?? raw?.greeting ?? "").slice(0, 400);
     if (!text) throw new ProviderError("api", 0, "empty");
     const why = (Array.isArray(raw?.why) ? raw.why : []).map((w) => String(w ?? "").trim().slice(0, 90)).filter(Boolean).slice(0, 3);
-    return { text, why, model: cfg.model };
+    // 祝福只有中文 / 英文两种：模型没说清楚时按正文里汉字多少判断
+    const han = (text.match(/\p{Script=Han}/gu) ?? []).length;
+    const out = lang === "zh" || lang === "en" ? lang : raw?.voice?.lang === "zh" || raw?.voice?.lang === "en" ? raw.voice.lang : han > text.length * 0.15 ? "zh" : "en";
+    return { text, why, lang: out, model: cfg.model };
   } catch (e) {
     const err = e instanceof ProviderError ? e : new ProviderError("api", 0, String(e?.message ?? e));
     console.warn("[AI score] greeting failed", err);
