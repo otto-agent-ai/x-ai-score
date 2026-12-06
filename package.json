@@ -1,16 +1,13 @@
 {
-  "name": "x",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
+  "name": "x-ai-detector",
+  "version": "0.5.8",
+  "description": "Chrome extension that estimates how likely posts on X were written by AI",
   "keywords": [],
   "author": "",
-  "license": "ISC",
+  "license": "MIT",
   "dependencies": {
     "@anthropic-ai/sdk": "^1.15.0",
     "esbuild": "^0.28.2"
-  }
+  },
+  "private": true
 }
