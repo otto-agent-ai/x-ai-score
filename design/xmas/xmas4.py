@@ -3,11 +3,11 @@ import io,contextlib
 _src=open('xmas3.py').read()
 with contextlib.redirect_stdout(io.StringIO()): exec(_src[:_src.rindex("for CUR,pre in [('zh',''),('en','E')]:")])
 CSS += '''
-.yw{margin-top:10px;border-radius:12px;padding:10px 12px;background:color-mix(in srgb,#1f7a5c 8%,var(--panel));font-family:var(--ui)}
-.yw b{display:block;font:600 12.5px var(--ui);color:#1f7a5c;margin-bottom:5px}
-.yw p{margin:0;font:12.5px/19px var(--ui);color:var(--ink);padding-left:16px;position:relative}
-.yw p:before{content:"✦";position:absolute;left:0;color:#1f7a5c;font-size:10px}
-.gcard .r .yw{margin-top:22px;padding:14px 18px;border-radius:16px;background:#eef6f2}.gcard .r .yw b{font-size:20px;margin-bottom:8px}.gcard .r .yw p{font-size:22px;line-height:33px;padding-left:24px;color:#0f1012}.gcard .r .yw p:before{font-size:14px}
+.yw{margin-top:9px;padding:0 3px;font-family:var(--ui)}
+.yw b{display:block;font:500 11.5px var(--ui);color:var(--sub);margin-bottom:2px}
+.yw p{margin:0;font:11.5px/17px var(--ui);color:var(--sub);padding-left:10px;position:relative}
+.yw p:before{content:"·";position:absolute;left:1px}
+.gcard .r{display:flex;flex-direction:column}.gcard .r .yw{margin-top:auto;padding:14px 0 0;border-top:1px solid #e6eaee}.gcard .r .yw b{font-size:15px;color:#8b98a5;margin-bottom:4px}.gcard .r .yw p{font-size:16px;line-height:25px;padding-left:12px;color:#8b98a5}
 
 .yo{display:flex;gap:10px;margin:12px 0}
 .yo>div{position:relative;flex:1;min-width:0;border-radius:14px;padding:7px 7px 9px;background:var(--field);border:2px solid transparent}
@@ -81,13 +81,13 @@ XL4B={
 'zh':dict(title='分享逻辑梳理 · 一页，分享时再选',sub='按你的更正改成方案 B：报告和祝福还在同一页，祝福卡挪到最下面。整个面板只有一个「生成分享图」按钮，点了以后再选要哪一张，选项直接是两张图的缩略预览加名字。',
   r1=('成分报告','称号、分数、特征、成分表'),r2=('圣诞祝福','TA 口吻的祝福，带「AI 模仿」说明'),r2off='还没写祝福，先在祝福卡里点「写一条」',thT='如果 TA 来写\n圣诞祝福',
   c=[('一页到底','祝福卡在成分表下面，卡里只有复制和换一条，没有分享按钮。'),('点「生成分享图」','弹出两张图的缩略预览，可以多选。写过祝福时默认两张都勾上，按钮是「保存 2 张图」，点一次两张一起下载。'),('只要其中一张','再点一下就取消勾选，蓝框和对勾消失，按钮文字跟着变成那一张的名字。'),('还没写祝福时','第二张是灰的，并写明原因；只勾着成分报告。')],
-  why='为什么这像 TA',whyme='为什么这像你',ws=['开头喜欢先来一句短的。','什么都爱凑成三样。','爱拿「在线太久」开玩笑。'],c5=('祝福分享图','引用的祝福下面多一块「为什么这像 TA」，再往下是去不掉的「AI 模仿」说明。'),sk='我让 AI 模仿了 @jordana',sai='AI 模仿 @jordana 的口吻生成，不是本人写的',brand='AI 浓度检测',
+  why='为什么这像 TA',whyme='为什么这像你',ws=['开头喜欢先来一句短的。','什么都爱凑成三样。','爱拿「在线太久」开玩笑。'],c5=('祝福分享图','祝福正文是主角。「为什么这像 TA」放在最底部，小号灰字、不加底色；再往下是去不掉的「AI 模仿」说明。'),sk='我让 AI 模仿了 @jordana',sai='AI 模仿 @jordana 的口吻生成，不是本人写的',brand='AI 浓度检测',
   save1='保存成分报告图',save2='保存圣诞祝福图',saveN='保存 2 张图',
   notes=[('缩略图是真的','代码里直接把要保存的那张图缩小放进来，看到的就是会保存的。'),('可以多选','「保存 2 张图 / 保存成分报告图 / 保存圣诞祝福图」，按钮跟着勾选变；一张都没勾时按钮变灰。只存一张时顺手复制到剪贴板，两张一起存时只下载（剪贴板一次只能放一张）。'),('为什么这像 TA','朋友的建议。写祝福时让模型顺手总结 2 到 3 条 TA 的写法特征，只说写法，不评价人；看自己主页时标题是「为什么这像你」。右上角分享图标、卡里的分享按钮、「圣诞限定」标签一起去掉。'),('节日结束后','没有祝福卡，点「生成分享图」直接出报告图，不再弹选择。')]),
 'en':dict(title='Share flow cleanup · One page, choose when sharing',sub='Changed to option B as you corrected: report and greeting stay on one page, with the greeting card at the bottom. The panel has a single "Make share image" button. Tapping it shows both images as thumbnail previews with names.',
   r1=('Ingredient report','Title, score, traits, ingredients'),r2=('Christmas greeting','Greeting in their voice, with the "AI imitation" note'),r2off='No greeting yet. Tap "Write one" in the card first',thT='If they wrote\na Christmas\ngreeting',
   c=[('One long page','The greeting card sits under Ingredients with only Copy and Another. No share button inside.'),('Tap "Make share image"','Both images appear as thumbnail previews and you can tick more than one. With a greeting written, both are ticked and the button says "Save 2 images": one tap downloads both.'),('Only want one','Tap a card again to untick it. The blue frame and check go away and the button names the one that is left.'),('No greeting yet','The second one is greyed out with the reason. Only the report is ticked.')],
-  why='Why this sounds like them',whyme='Why this sounds like you',ws=['Opens with one short line.','Lists everything in threes.','Dry jokes about being too online.'],c5=('Greeting share image','Under the quoted greeting there is a "Why this sounds like them" block, then the "AI imitation" note that cannot be removed.'),sk='I asked AI to imitate @jordana',sai="AI imitation of @jordana's voice. Not written by them.",brand='AI Score',
+  why='Why this sounds like them',whyme='Why this sounds like you',ws=['Opens with one short line.','Lists everything in threes.','Dry jokes about being too online.'],c5=('Greeting share image','The greeting is the main thing. "Why this sounds like them" sits at the very bottom in small grey text with no background, above the "AI imitation" note that cannot be removed.'),sk='I asked AI to imitate @jordana',sai="AI imitation of @jordana's voice. Not written by them.",brand='AI Score',
   save1='Save report image',save2='Save greeting image',saveN='Save 2 images',
   notes=[('Real thumbnails','In code the actual image is scaled down, so what you see is what gets saved.'),('Multi-select','"Save 2 images / Save report image / Save greeting image": the button follows the ticks and is disabled when nothing is ticked. One image is also copied to the clipboard; two are download-only, since the clipboard holds one image.'),('Why this sounds like them','Your friend\'s idea. While writing, the model also lists 2 to 3 traits of how they write. Writing style only, no judgement of the person. On your own profile the title is "Why this sounds like you". The top-right share icon, the in-card share button and the "Holiday edition" label are removed.'),('After the holidays','No greeting card. "Make share image" saves the report directly, no chooser.')]),
 }
@@ -100,7 +100,7 @@ for CUR,pre in [('zh',''),('en','E')]:
     ing=f'<div class="pn"><div class="zh5">{Z["ing"]}</div><div class="zbarc"><i style="flex: 55; background: #e0245e"></i><i style="flex: 30; background: #17a08a"></i><i style="flex: 10; background: #f58a1f"></i><i style="flex: 5; background: #e0245e"></i></div><div class="zsk" style="width: 90%; margin-top: 12px"></div></div>'
     ai=f'<div class="gai">🤖 <b>{Z["ai"][0]}</b>· {Z["ai"][1]}</div>'
     why='<div class="yw"><b>'+Z['why']+'</b>'+''.join(f'<p>{w}</p>' for w in Z['ws'])+'</div>'
-    gq=f'<div class="gq" style="margin-top: 10px; font-size: 14px; line-height: 20px">{G_X}</div>{why}{ai}'
+    gq=f'<div class="gq" style="margin-top: 10px; font-size: 14px; line-height: 20px">{G_X}</div>{ai}{why}'
     bar=lambda *b: '<div class="zbar">'+''.join(b)+'</div>'
     P=lambda t: f'<button class="prim">{t}</button>'
     Sx=lambda t,ic='': f'<button class="sec">{ic}{t}</button>'

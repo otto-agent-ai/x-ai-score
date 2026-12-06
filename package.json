@@ -1,6 +1,6 @@
 {
   "name": "x-ai-detector",
-  "version": "0.5.8",
+  "version": "0.5.9",
   "description": "Chrome extension that estimates how likely posts on X were written by AI",
   "keywords": [],
   "author": "",
