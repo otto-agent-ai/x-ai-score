@@ -62,7 +62,7 @@ If a request fails (invalid key, no credit, timeout), the affected posts are sco
 - **No servers of our own.** The extension has no backend, no analytics and no tracking.
 - "Copy diagnostics" in settings contains page structure and run state only: no post text, no handles, no key.
 
-What the provider does with the text is governed by that provider's terms.
+What the provider does with the text is governed by that provider's terms. Full policy: [PRIVACY.md](PRIVACY.md).
 
 ## Limitations
 

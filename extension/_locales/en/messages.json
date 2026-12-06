@@ -1,1 +1,1 @@
-{ "name": { "message": "AI Score for X" }, "desc": { "message": "Shows how likely posts, replies and quotes on X (Twitter) are AI-generated. Works with Claude, OpenAI, Gemini, DeepSeek and more, or free local rules." }, "title": { "message": "AI Score" } }
+{"name": {"message": "AI Score for X"}, "desc": {"message": "Scores how likely posts, replies and quotes on X (Twitter) are AI-written. Bring your own Claude, OpenAI, Gemini or DeepSeek key."}, "title": {"message": "AI Score"}}
