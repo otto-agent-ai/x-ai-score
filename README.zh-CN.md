@@ -126,7 +126,7 @@
 - 悬浮按钮、设置面板、评分卡整体缩小约 30%。
 
 ## 安装
-1. 解压 `x-ai-detector-v0.5.8.zip`，得到 `extension` 文件夹。
+1. 在 [最新 Release](https://github.com/niceSui/x-ai-detector/releases/latest) 下载 `x-ai-detector-vX.Y.Z.zip` 并解压，得到 `extension` 文件夹。
 2. Chrome 打开 `chrome://extensions`，右上角打开「开发者模式」。
 3. 点「加载已解压的扩展程序」，选 `extension` 文件夹（升级时先移除旧版本，或在原卡片上点刷新）。
 4. 打开或刷新 x.com，页面右侧会出现悬浮按钮。
