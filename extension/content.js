@@ -1238,7 +1238,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
       if (tags) mid += `<div class="lb"><span>${esc(T.pTags)}</span></div><div class="tags">${tags}</div>`;
       if (r.roast) mid += `<div class="lb"${tags ? ' style="margin-top:12.5px"' : ""}><span>${esc(T.pRoast)}</span></div><p class="roast">${esc(r.roast)}</p>`;
       const by = r.source === "llm" ? T.pBy(prettyModel(r.model)) : T.pByLocal;
-      return `${hd}<div class="pn">${who}<div class="vrd"><div><div class="ttl" style="color:var(--t${lv})">${esc(title)}${festive() ? `<span class="lim">🎄 ${esc(T.gLim)}</span>` : ""}</div><div class="sub">${esc(desc)}</div></div><div class="pbig">${r.score}<small>${esc(T.pAvg)}</small></div></div><div class="trk"><span class="knob" style="left:${r.score}%;--kc:var(--s${lv})"></span></div></div>
+      return `${hd}<div class="pn">${who}<div class="vrd"><div><div class="ttl" style="color:var(--t${lv})">${esc(title)}</div><div class="sub">${esc(desc)}</div></div><div class="pbig">${r.score}<small>${esc(T.pAvg)}</small></div></div><div class="trk"><span class="knob" style="left:${r.score}%;--kc:var(--s${lv})"></span></div></div>
 ${mid ? `<div class="pn">${mid}</div>` : ""}${greetCard(h, p)}<div class="pn">${labelHtml(r, p.n)}</div>
 <div class="btns"><button class="prim" data-act="pshare">${esc(T.pShare)}</button><button class="ghost" data-act="pretry">${esc(T.pAgain)}</button></div><div class="ff"><span>${esc(by)}</span></div>`;
     }
