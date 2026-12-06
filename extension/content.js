@@ -54,7 +54,7 @@
       gAi: "AI 模仿", gAiThem: "不是 TA 本人写的", gAiMe: "按你最近的帖子写的", gCopy: "复制", gShare: "分享祝福图", gAgain: "换一条", gPost: "拿去发帖", gCopied: "已复制",
       gNeedLlm: "这张卡需要大模型来写。配置好大模型后可用。", gSetup: "去配置", gErr: "没写出来，再试一次。", gFew: "TA 带文字的帖子太少，学不出口吻。",
       gNote: (h) => `（AI 模仿 @${h} 的口吻，不是本人写的）`, gShareK: (h) => `我让 AI 模仿了 @${h}`, gShareKMe: "我让 AI 模仿了我自己", gShareT: "如果 TA 来写\n圣诞祝福", gShareTMe: "如果我来写\n圣诞祝福",
-      gShareAi: (h) => `AI 模仿 @${h} 的口吻生成，不是本人写的`, gStamp: "圣诞限定",
+      gShareAi: (h) => `AI 模仿 @${h} 的口吻生成，不是本人写的`, gShareAiMe: "AI 模仿我的口吻生成，不是我本人写的", gStamp: "圣诞限定",
       noPosts: "没在这页找到帖子。到设置里点「复制诊断信息」发给我们", diag: "复制诊断信息", diagOk: "诊断信息已复制，直接粘贴发给我们就行（不含帖子内容和 Key）", prov: "本地 · 模型判断中",
       failed: "这条没判断出来", failedP: "请求超时了，也可能是服务商拒绝处理这条内容。", retry: "重试", useLocal: "用本地规则",
       pageOff: "这个页面不打分", pageOffP: "通知、私信、设置这类页面不检测。到首页、帖子详情、个人主页或搜索结果里再试。",
@@ -113,7 +113,7 @@
       gAi: "AI imitation", gAiThem: "Not written by them", gAiMe: "Based on your recent posts", gCopy: "Copy", gShare: "Share greeting", gAgain: "Another", gPost: "Use in a post", gCopied: "Copied",
       gNeedLlm: "This card needs an AI model to write. Set one up to use it.", gSetup: "Set up", gErr: "Couldn't write one. Try again.", gFew: "Too few text posts to learn their voice.",
       gNote: (h) => `(AI imitation of @${h}'s voice. Not written by them.)`, gShareK: (h) => `I asked AI to imitate @${h}`, gShareKMe: "I asked AI to imitate me", gShareT: "If they wrote\na Christmas\ngreeting", gShareTMe: "If I wrote\na Christmas\ngreeting",
-      gShareAi: (h) => `AI imitation of @${h}'s voice. Not written by them.`, gStamp: "HOLIDAY EDITION",
+      gShareAi: (h) => `AI imitation of @${h}'s voice. Not written by them.`, gShareAiMe: "AI imitation of my voice. Not written by me.", gStamp: "HOLIDAY EDITION",
       noPosts: "No posts found on this page. Open settings and tap “Copy diagnostics”.", diag: "Copy diagnostics", diagOk: "Diagnostics copied. Paste it to us (no post text, no key).", prov: "local · model checking",
       failed: "Couldn't score this one", failedP: "The request timed out, or the provider declined this content.", retry: "Retry", useLocal: "Use local rules",
       pageOff: "This page isn't scored", pageOffP: "Notifications, messages and settings aren't scanned. Try the home timeline, a post, a profile or search results.",
@@ -2245,7 +2245,7 @@ ${mid ? `<div class="pn">${mid}</div>` : ""}<div class="pn">${labelHtml(r, p.n)}
       }
       // 去不掉的「AI 模仿」说明
       ctx.font = `400 17px ${FUI}`;
-      const note = "🤖 " + T.gShareAi(handle);
+      const note = "🤖 " + (me ? T.gShareAiMe : T.gShareAi(handle));
       const nw = ctx.measureText(note).width + 28;
       ctx.fillStyle = "#fff4d6";
       rr(ctx, LW + 50, 560, nw, 38, 12);
