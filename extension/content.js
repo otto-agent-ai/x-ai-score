@@ -62,7 +62,7 @@
       pFew: "帖子太少，测不准", pFewP: "已经自动往下翻了几屏，TA 自己写的帖子还是不到 5 条（转帖不算）。", pRetry: "再试一次",
       pErr: "这次没测出来", pErrP: "请求失败了，可以再试一次。",
       pNear: (n) => `根据最近 ${n} 条帖子`, pAvg: "AI 浓度均值", pTags: "特征", pRoast: "点评", pLabel: "配料表", pLabelNote: (n) => `按最近 ${n} 条帖子估算`,
-      pShare: "分享报告图", pTabRep: "成分报告", pTabGreet: "🎄 圣诞祝福", pAgain: "重新测", pBy: (m) => `由 ${m} 判断 · 仅供娱乐`, pByLocal: "本地规则估算 · 仅供娱乐",
+      pShare: "生成分享图", shPick: "分享哪一张？", shRep: "成分报告", shRepD: "称号、分数、特征、成分表", shGreet: "圣诞祝福", shGreetD: "TA 口吻的祝福，带「AI 模仿」说明", shGreetOff: "还没写祝福，先在祝福卡里点「写一条」", shSaveRep: "保存成分报告图", shSaveGreet: "保存圣诞祝福图", gWhy: "为什么这像 TA", gWhyMe: "为什么这像你", gTry: "在任何人的主页都能生成一条", pAgain: "重新测", pBy: (m) => `由 ${m} 判断 · 仅供娱乐`, pByLocal: "本地规则估算 · 仅供娱乐",
       pSaved: "分享图已下载", pSavedCopied: "分享图已复制，也下载到了本地", pShareWho: (h) => `我测了 @${h} 的成分`, pShareTail: "测测你关注的人",
       titles: [["纯血活人", "错别字、口癖、情绪都是真的。", "打字像说话，AI 学不来。"], ["偶尔借个脑", "大部分自己写，偶尔让 AI 润个色。", "正文是本人，结尾那句金句可能借来的。"], ["人机合体", "一半自己一半 AI，赛博半人马。", "上一条在吐槽外卖，下一条在讲「三个底层认知」。"], ["AI 代言人", "多数是 AI 写的，偶尔露出真人。", "发帖很勤，回复区却很少出现本人。"], ["伪人", "几乎没有人类痕迹。", "每条推都像产品发布会。"]],
       tags: { hype: "营销号复读机", jargon: "黑话十级", yesman: "捧哏机器人", gm: "GM 打卡机", translator: "翻译腔搬运工", unhinged: "发疯文学家", support: "AI 客服脸", oneword: "一字回复侠", meme: "梗图搬运工", online: "高强度冲浪", plug: "自家带货王", caps: "全大写播音员", exclaim: "感叹号批发商", superl: "史上最强体", essay: "小作文作家", caveat: "免责声明达人", lurker: "深海潜水员", vague: "谜语人", doom: "末日预言家", chart: "甩图不解释", shill: "喊单带货王", hook: "钩子大师", soup: "鸡汤熬制师", farm: "互动乞讨者", humble: "凡尔赛选手" },
@@ -121,7 +121,7 @@
       pFew: "Too few posts to tell", pFewP: "Scrolled a few screens and still found fewer than 5 posts of their own (reposts don't count).", pRetry: "Try again",
       pErr: "Couldn't test this time", pErrP: "The request failed. Try again.",
       pNear: (n) => `Based on last ${n} posts`, pAvg: "Avg AI score", pTags: "Traits", pRoast: "Verdict", pLabel: "Ingredients", pLabelNote: (n) => `Estimated from last ${n} posts`,
-      pShare: "Share report", pTabRep: "Report", pTabGreet: "🎄 Greeting", pAgain: "Re-test", pBy: (m) => `Judged by ${m} · just for fun`, pByLocal: "Local rules estimate · just for fun",
+      pShare: "Make share image", shPick: "Which one?", shRep: "Ingredient report", shRepD: "Title, score, traits, ingredients", shGreet: "Christmas greeting", shGreetD: "Greeting in their voice, with the “AI imitation” note", shGreetOff: "No greeting yet. Tap “Write one” in the card first", shSaveRep: "Save report image", shSaveGreet: "Save greeting image", gWhy: "Why this sounds like them", gWhyMe: "Why this sounds like you", gTry: "Try it on any profile", pAgain: "Re-test", pBy: (m) => `Judged by ${m} · just for fun`, pByLocal: "Local rules estimate · just for fun",
       pSaved: "Share image downloaded", pSavedCopied: "Share image copied and downloaded", pShareWho: (h) => `I tested @${h}`, pShareTail: "Test the people you follow",
       titles: [["Certified Human", "Typos, tics and real feelings.", "Types like they talk. No AI writes like that."], ["Mostly Human", "Writes their own, lets AI polish now and then.", "The post is theirs. That last punchy line might be borrowed."], ["Cyborg", "Half them, half AI.", "One post rants about takeout, the next lists \"3 mental models\"."], ["Ghostwritten", "Mostly AI, with the odd human moment.", "Posts a lot, but rarely shows up in their own replies."], ["Replicant", "Barely a trace of a human.", "Every post reads like a product launch."]],
       tags: { hype: "LinkedIn Brain", jargon: "Buzzword Bingo", yesman: "Reply Guy", gm: "GM Farmer", translator: "Copypasta Chef", unhinged: "Certified Unhinged", support: "HR-Approved", oneword: "One-Word Wonder", meme: "Meme Dealer", online: "Chronically Online", plug: "Shameless Plugger", caps: "CAPS LOCK ENJOYER", exclaim: "Exclamation Hoarder", superl: "Superlative Addict", essay: "Wall-of-Text Architect", caveat: "Caveat Collector", lurker: "Professional Lurker", vague: "Vagueposter", doom: "Doomposter", chart: "Chart, No Context", shill: "Bag Pumper", hook: "Threadboi", soup: "Fortune Cookie", farm: "Engagement Farmer", humble: "Humblebragger" },
@@ -1055,7 +1055,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
     const LOGO_URL = chrome.runtime.getURL("icons/icon-128.png");
     const LOGO_SM = chrome.runtime.getURL("icons/icon-32.png");
     const logo = (n) => { const s = Math.round(n * 0.7); return `<img class="logo" width="${s}" height="${s}" alt="" draggable="false" src="${s < 20 ? LOGO_SM : LOGO_URL}">`; };
-    const FEST_CSS = '\n/* ---------- 圣诞限定 ---------- */\n.snowfall{position:fixed;inset:0;pointer-events:none;overflow:hidden;display:none}\n:host(.fest.snow) .snowfall{display:block}\n.snowfall i{position:absolute;top:-30px;font-style:normal;color:#c3cfdb;text-shadow:0 0 2px rgba(255,255,255,.9);animation:xfall linear infinite;will-change:transform}\n@keyframes xfall{to{transform:translate3d(36px,calc(100vh + 60px),0) rotate(300deg)}}\n@media (prefers-reduced-motion:reduce){.snowfall{display:none!important}}\n:host(.fest) .fab::before{content:"";position:absolute;left:-7px;top:-9px;width:21px;height:18px;background:url("data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 40%22%3E%3Cpath d=%22M7 30C8 14 20 5 32 7c7 1.2 11 6 13 13l-6 3c-2-5-5-7-9-6 4 4 6 9 6 14z%22 fill=%22%23e0304a%22/%3E%3Cpath d=%22M7 30C8 14 20 5 32 7c-9 2-16 10-17 23z%22 fill=%22%23c2203a%22/%3E%3Crect x=%223%22 y=%2228%22 width=%2236%22 height=%229%22 rx=%224.5%22 fill=%22white%22/%3E%3Ccircle cx=%2243%22 cy=%2222%22 r=%225%22 fill=%22white%22/%3E%3C/svg%3E") center/contain no-repeat;transform:rotate(-16deg);filter:drop-shadow(0 1px 1px rgba(16,24,40,.25));pointer-events:none;z-index:2}\n:host(.fest) .dock::before{content:"";position:absolute;left:8px;right:10px;top:-3px;height:9px;background:url("data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2296%22 height=%2220%22 viewBox=%220 0 96 20%22%3E%3Cpath d=%22M0 0H96V7Q90 19 82 7Q76 13 70 7Q62 20 52 7Q47 12 42 7Q34 17 26 7Q20 12 14 7Q7 16 0 7Z%22 fill=%22white%22/%3E%3C/svg%3E") left top/auto 9px repeat-x;filter:drop-shadow(0 1px .5px rgba(16,24,40,.18));pointer-events:none}\n:host(.fest) .fx::before{content:"";position:absolute;left:15px;right:15px;top:0;height:14px;background:url("data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2296%22 height=%2220%22 viewBox=%220 0 96 20%22%3E%3Cpath d=%22M0 0H96V7Q90 19 82 7Q76 13 70 7Q62 20 52 7Q47 12 42 7Q34 17 26 7Q20 12 14 7Q7 16 0 7Z%22 fill=%22white%22/%3E%3C/svg%3E") left top/auto 14px repeat-x;filter:drop-shadow(0 1.5px 1px rgba(16,24,40,.13));pointer-events:none;z-index:3}\n:host(.fest) .fx::after{content:"";position:absolute;right:42px;top:-3px;width:26px;height:20px;background:url("data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 30%22%3E%3Cpath d=%22M19 16C13 6 6 5 1 8c3 2 2 5 5 6-2 2 0 5 3 5 3 1 7 0 10-3z%22 fill=%22%231f7a5c%22/%3E%3Cpath d=%22M21 16c6-10 13-11 18-8-3 2-2 5-5 6 2 2 0 5-3 5-3 1-7 0-10-3z%22 fill=%22%232a9470%22/%3E%3Ccircle cx=%2217%22 cy=%2219%22 r=%223.6%22 fill=%22%23e0304a%22/%3E%3Ccircle cx=%2223%22 cy=%2219%22 r=%223.6%22 fill=%22%23e0304a%22/%3E%3Ccircle cx=%2220%22 cy=%2214.5%22 r=%223.6%22 fill=%22%23f0455e%22/%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none;z-index:4}\n:host(.fest) .fx>.fh{position:relative;margin-bottom:11px}\n:host(.fest) .fx>.fh::after{content:"";position:absolute;left:-2px;right:-2px;bottom:-15px;height:17px;background:url("data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22260%22 height=%2224%22 viewBox=%220 0 260 24%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M0 3Q130.0 22 260 3%22 fill=%22none%22 stroke=%22%233a4250%22 stroke-width=%221%22/%3E%3Crect x=%2235.6%22 y=%227.7%22 width=%223%22 height=%223%22 rx=%221%22 fill=%22%233a4250%22/%3E%3Cellipse cx=%2237.1%22 cy=%2214.2%22 rx=%223.2%22 ry=%224.3%22 fill=%22%23e8b04a%22/%3E%3Crect x=%2272.8%22 y=%2210.8%22 width=%223%22 height=%223%22 rx=%221%22 fill=%22%233a4250%22/%3E%3Cellipse cx=%2274.3%22 cy=%2217.3%22 rx=%223.2%22 ry=%224.3%22 fill=%22%231f7a5c%22/%3E%3Crect x=%22109.9%22 y=%2212.3%22 width=%223%22 height=%223%22 rx=%221%22 fill=%22%233a4250%22/%3E%3Cellipse cx=%22111.4%22 cy=%2218.8%22 rx=%223.2%22 ry=%224.3%22 fill=%22%233b8bf6%22/%3E%3Crect x=%22147.1%22 y=%2212.3%22 width=%223%22 height=%223%22 rx=%221%22 fill=%22%233a4250%22/%3E%3Cellipse cx=%22148.6%22 cy=%2218.8%22 rx=%223.2%22 ry=%224.3%22 fill=%22%23e0304a%22/%3E%3Crect x=%22184.2%22 y=%2210.8%22 width=%223%22 height=%223%22 rx=%221%22 fill=%22%233a4250%22/%3E%3Cellipse cx=%22185.7%22 cy=%2217.3%22 rx=%223.2%22 ry=%224.3%22 fill=%22%23e8b04a%22/%3E%3Crect x=%22221.4%22 y=%227.7%22 width=%223%22 height=%223%22 rx=%221%22 fill=%22%233a4250%22/%3E%3Cellipse cx=%22222.9%22 cy=%2214.2%22 rx=%223.2%22 ry=%224.3%22 fill=%22%231f7a5c%22/%3E%3C/svg%3E") center/100% 100% no-repeat;pointer-events:none}\n:host(.fest) .knob{width:20px;height:20px;margin:-11px 0 0 -10px;border-radius:0;background:url("data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M12 1.8l3 6.5 7 .9-5.200 4.800 1.400 7-6.200-3.500L5.800 21l1.400-7L2 9.200l7-.9z%22 fill=%22%23f2be1a%22 stroke=%22white%22 stroke-width=%221.6%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E") center/contain no-repeat;box-shadow:none;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.28))}\n:host(.fest) .ends span:first-child::before{content:"⛄ "}\n:host(.fest) .ends span:last-child::after{content:" 🤖"}\n:host(.fest) .btns .prim::before{content:"🎁 "}\n:host(.fest) .who{position:relative}\n:host(.fest) .who::before{content:"";position:absolute;left:-6px;top:-8px;width:17px;height:14px;background:url("data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 40%22%3E%3Cpath d=%22M7 30C8 14 20 5 32 7c7 1.2 11 6 13 13l-6 3c-2-5-5-7-9-6 4 4 6 9 6 14z%22 fill=%22%23e0304a%22/%3E%3Cpath d=%22M7 30C8 14 20 5 32 7c-9 2-16 10-17 23z%22 fill=%22%23c2203a%22/%3E%3Crect x=%223%22 y=%2228%22 width=%2236%22 height=%229%22 rx=%224.5%22 fill=%22white%22/%3E%3Ccircle cx=%2243%22 cy=%2222%22 r=%225%22 fill=%22white%22/%3E%3C/svg%3E") center/contain no-repeat;transform:rotate(-16deg);pointer-events:none;z-index:1}\n.lim{display:inline-block;font:500 9.5px var(--ui);margin-left:6px;padding:2px 6px;border-radius:999px;background:color-mix(in srgb,#1f7a5c 16%,transparent);color:#1f7a5c;vertical-align:middle;letter-spacing:0;white-space:nowrap}\n:host([data-theme=dim]) .lim,:host([data-theme=dark]) .lim{color:#5fd0a6}\n.gh{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:500}\n.gh .lim{margin-left:auto}\n.gp{font-size:10px;line-height:14.5px;color:var(--sub);margin:5px 0 9px}\n.gq{background:var(--field);border-radius:11px;padding:9px 11px;font:11.5px/17px -apple-system,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:8px;user-select:text}\n.gai{display:flex;align-items:center;gap:4px;margin-top:6px;font-size:10px;line-height:13px;color:#8a5a00;background:#fff4d6;border-radius:8px;padding:5px 7px}\n.gai b{font-weight:600}\n.zt{display:flex;gap:3px;background:var(--field);border-radius:999px;padding:3px;margin:0 0 7px}\n.zt button{all:unset;flex:1;text-align:center;font-size:10.5px;font-weight:500;padding:6px 0;border-radius:999px;color:var(--sub);cursor:pointer;white-space:nowrap}\n.zt button.on{background:var(--panel);color:var(--ink);box-shadow:var(--bsh)}\n.zt button:focus-visible{outline:2px solid var(--pri);outline-offset:2px}\n.btns.zb{flex-wrap:wrap}\n.btns.zb .prim{flex:1 1 auto}\n.btns.zb .ghost{display:inline-flex;align-items:center;gap:4px;min-height:31px}\n.gbt{display:flex;gap:5.5px;margin-top:8px;flex-wrap:wrap}\n.gbt button{all:unset;display:inline-flex;align-items:center;gap:4px;padding:6.5px 10px;border-radius:999px;background:var(--field);font-size:10.5px;color:var(--ink);cursor:pointer;white-space:nowrap}\n.gbt button.p{background:var(--pri);color:#fff}\n.gbt button:focus-visible{outline:2px solid var(--pri);outline-offset:2px}\n';
+    const FEST_CSS = '\n/* ---------- 圣诞限定 ---------- */\n.snowfall{position:fixed;inset:0;pointer-events:none;overflow:hidden;display:none}\n:host(.fest.snow) .snowfall{display:block}\n.snowfall i{position:absolute;top:-30px;font-style:normal;color:#c3cfdb;text-shadow:0 0 2px rgba(255,255,255,.9);animation:xfall linear infinite;will-change:transform}\n@keyframes xfall{to{transform:translate3d(36px,calc(100vh + 60px),0) rotate(300deg)}}\n@media (prefers-reduced-motion:reduce){.snowfall{display:none!important}}\n:host(.fest) .fab::before{content:"";position:absolute;left:-7px;top:-9px;width:21px;height:18px;background:url("data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 40%22%3E%3Cpath d=%22M7 30C8 14 20 5 32 7c7 1.2 11 6 13 13l-6 3c-2-5-5-7-9-6 4 4 6 9 6 14z%22 fill=%22%23e0304a%22/%3E%3Cpath d=%22M7 30C8 14 20 5 32 7c-9 2-16 10-17 23z%22 fill=%22%23c2203a%22/%3E%3Crect x=%223%22 y=%2228%22 width=%2236%22 height=%229%22 rx=%224.5%22 fill=%22white%22/%3E%3Ccircle cx=%2243%22 cy=%2222%22 r=%225%22 fill=%22white%22/%3E%3C/svg%3E") center/contain no-repeat;transform:rotate(-16deg);filter:drop-shadow(0 1px 1px rgba(16,24,40,.25));pointer-events:none;z-index:2}\n:host(.fest) .dock::before{content:"";position:absolute;left:8px;right:10px;top:-3px;height:9px;background:url("data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2296%22 height=%2220%22 viewBox=%220 0 96 20%22%3E%3Cpath d=%22M0 0H96V7Q90 19 82 7Q76 13 70 7Q62 20 52 7Q47 12 42 7Q34 17 26 7Q20 12 14 7Q7 16 0 7Z%22 fill=%22white%22/%3E%3C/svg%3E") left top/auto 9px repeat-x;filter:drop-shadow(0 1px .5px rgba(16,24,40,.18));pointer-events:none}\n:host(.fest) .fx::before{content:"";position:absolute;left:15px;right:15px;top:0;height:14px;background:url("data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2296%22 height=%2220%22 viewBox=%220 0 96 20%22%3E%3Cpath d=%22M0 0H96V7Q90 19 82 7Q76 13 70 7Q62 20 52 7Q47 12 42 7Q34 17 26 7Q20 12 14 7Q7 16 0 7Z%22 fill=%22white%22/%3E%3C/svg%3E") left top/auto 14px repeat-x;filter:drop-shadow(0 1.5px 1px rgba(16,24,40,.13));pointer-events:none;z-index:3}\n:host(.fest) .fx::after{content:"";position:absolute;right:42px;top:-3px;width:26px;height:20px;background:url("data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 30%22%3E%3Cpath d=%22M19 16C13 6 6 5 1 8c3 2 2 5 5 6-2 2 0 5 3 5 3 1 7 0 10-3z%22 fill=%22%231f7a5c%22/%3E%3Cpath d=%22M21 16c6-10 13-11 18-8-3 2-2 5-5 6 2 2 0 5-3 5-3 1-7 0-10-3z%22 fill=%22%232a9470%22/%3E%3Ccircle cx=%2217%22 cy=%2219%22 r=%223.6%22 fill=%22%23e0304a%22/%3E%3Ccircle cx=%2223%22 cy=%2219%22 r=%223.6%22 fill=%22%23e0304a%22/%3E%3Ccircle cx=%2220%22 cy=%2214.5%22 r=%223.6%22 fill=%22%23f0455e%22/%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none;z-index:4}\n:host(.fest) .fx>.fh{position:relative;margin-bottom:11px}\n:host(.fest) .fx>.fh::after{content:"";position:absolute;left:-2px;right:-2px;bottom:-15px;height:17px;background:url("data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22260%22 height=%2224%22 viewBox=%220 0 260 24%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M0 3Q130.0 22 260 3%22 fill=%22none%22 stroke=%22%233a4250%22 stroke-width=%221%22/%3E%3Crect x=%2235.6%22 y=%227.7%22 width=%223%22 height=%223%22 rx=%221%22 fill=%22%233a4250%22/%3E%3Cellipse cx=%2237.1%22 cy=%2214.2%22 rx=%223.2%22 ry=%224.3%22 fill=%22%23e8b04a%22/%3E%3Crect x=%2272.8%22 y=%2210.8%22 width=%223%22 height=%223%22 rx=%221%22 fill=%22%233a4250%22/%3E%3Cellipse cx=%2274.3%22 cy=%2217.3%22 rx=%223.2%22 ry=%224.3%22 fill=%22%231f7a5c%22/%3E%3Crect x=%22109.9%22 y=%2212.3%22 width=%223%22 height=%223%22 rx=%221%22 fill=%22%233a4250%22/%3E%3Cellipse cx=%22111.4%22 cy=%2218.8%22 rx=%223.2%22 ry=%224.3%22 fill=%22%233b8bf6%22/%3E%3Crect x=%22147.1%22 y=%2212.3%22 width=%223%22 height=%223%22 rx=%221%22 fill=%22%233a4250%22/%3E%3Cellipse cx=%22148.6%22 cy=%2218.8%22 rx=%223.2%22 ry=%224.3%22 fill=%22%23e0304a%22/%3E%3Crect x=%22184.2%22 y=%2210.8%22 width=%223%22 height=%223%22 rx=%221%22 fill=%22%233a4250%22/%3E%3Cellipse cx=%22185.7%22 cy=%2217.3%22 rx=%223.2%22 ry=%224.3%22 fill=%22%23e8b04a%22/%3E%3Crect x=%22221.4%22 y=%227.7%22 width=%223%22 height=%223%22 rx=%221%22 fill=%22%233a4250%22/%3E%3Cellipse cx=%22222.9%22 cy=%2214.2%22 rx=%223.2%22 ry=%224.3%22 fill=%22%231f7a5c%22/%3E%3C/svg%3E") center/100% 100% no-repeat;pointer-events:none}\n:host(.fest) .knob{width:20px;height:20px;margin:-11px 0 0 -10px;border-radius:0;background:url("data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M12 1.8l3 6.5 7 .9-5.200 4.800 1.400 7-6.200-3.500L5.800 21l1.400-7L2 9.200l7-.9z%22 fill=%22%23f2be1a%22 stroke=%22white%22 stroke-width=%221.6%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E") center/contain no-repeat;box-shadow:none;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.28))}\n:host(.fest) .ends span:first-child::before{content:"⛄ "}\n:host(.fest) .ends span:last-child::after{content:" 🤖"}\n:host(.fest) .btns .prim::before{content:"🎁 "}\n:host(.fest) .who{position:relative}\n:host(.fest) .who::before{content:"";position:absolute;left:-6px;top:-8px;width:17px;height:14px;background:url("data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 40%22%3E%3Cpath d=%22M7 30C8 14 20 5 32 7c7 1.2 11 6 13 13l-6 3c-2-5-5-7-9-6 4 4 6 9 6 14z%22 fill=%22%23e0304a%22/%3E%3Cpath d=%22M7 30C8 14 20 5 32 7c-9 2-16 10-17 23z%22 fill=%22%23c2203a%22/%3E%3Crect x=%223%22 y=%2228%22 width=%2236%22 height=%229%22 rx=%224.5%22 fill=%22white%22/%3E%3Ccircle cx=%2243%22 cy=%2222%22 r=%225%22 fill=%22white%22/%3E%3C/svg%3E") center/contain no-repeat;transform:rotate(-16deg);pointer-events:none;z-index:1}\n.lim{display:inline-block;font:500 9.5px var(--ui);margin-left:6px;padding:2px 6px;border-radius:999px;background:color-mix(in srgb,#1f7a5c 16%,transparent);color:#1f7a5c;vertical-align:middle;letter-spacing:0;white-space:nowrap}\n:host([data-theme=dim]) .lim,:host([data-theme=dark]) .lim{color:#5fd0a6}\n.gh{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:500}\n.gh .lim{margin-left:auto}\n.gp{font-size:10px;line-height:14.5px;color:var(--sub);margin:5px 0 9px}\n.gq{background:var(--field);border-radius:11px;padding:9px 11px;font:11.5px/17px -apple-system,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:8px;user-select:text}\n.gai{display:flex;align-items:center;gap:4px;margin-top:6px;font-size:10px;line-height:13px;color:#8a5a00;background:#fff4d6;border-radius:8px;padding:5px 7px}\n.gai b{font-weight:600}\n.yw{margin-top:7px;border-radius:9px;padding:7px 9px;background:color-mix(in srgb,#1f7a5c 9%,var(--panel))}\n.yw b{display:block;font-size:9.5px;font-weight:600;color:#1f7a5c;margin-bottom:3px}\n:host([data-theme=dim]) .yw b,:host([data-theme=dark]) .yw b,:host([data-theme=dim]) .yw p::before,:host([data-theme=dark]) .yw p::before{color:#5fd0a6}\n.yw p{margin:0;font-size:10px;line-height:14.5px;color:var(--ink);padding-left:12px;position:relative}\n.yw p::before{content:"✦";position:absolute;left:0;color:#1f7a5c;font-size:8px}\n.sh{position:sticky;bottom:0;margin-top:8px;background:var(--panel);border-radius:16px;padding:11px;box-shadow:0 0 0 100vmax rgba(15,16,18,.34),0 -10px 28px -10px rgba(16,24,40,.4);z-index:8}\n.shh{display:flex;align-items:center;justify-content:space-between;font-size:11.5px;font-weight:600;color:var(--ink)}\n.sos{display:flex;gap:7px;margin:8px 0 9px}\n.so{all:unset;position:relative;flex:1;min-width:0;box-sizing:border-box;border-radius:11px;padding:5px 5px 7px;background:var(--field);border:2px solid transparent;cursor:pointer}\n.so.on{border-color:var(--pri);background:color-mix(in srgb,var(--pri) 9%,var(--panel))}\n.so.off{opacity:.5;cursor:not-allowed}\n.so:focus-visible{outline:2px solid var(--pri);outline-offset:2px}\n.so img,.so .ph{display:block;width:100%;aspect-ratio:16/9;border-radius:6px;box-shadow:0 1px 3px rgba(16,24,40,.2);object-fit:cover}\n.so .ph{display:grid;place-items:center;background:linear-gradient(165deg,#2a9470,#14533f);font-size:20px}\n.so b{display:block;font-size:10.5px;font-weight:600;color:var(--ink);margin:6px 2px 1px}\n.so small{display:block;font-size:9px;line-height:12px;color:var(--sub);margin:0 2px}\n.so .ck{position:absolute;right:-6px;top:-6px;width:17px;height:17px;border-radius:50%;background:var(--pri);color:#fff;display:grid;place-items:center;font-size:10px;font-weight:700;box-shadow:0 0 0 2px var(--panel)}\n.gbt{display:flex;gap:5.5px;margin-top:8px;flex-wrap:wrap}\n.gbt button{all:unset;display:inline-flex;align-items:center;gap:4px;padding:6.5px 10px;border-radius:999px;background:var(--field);font-size:10.5px;color:var(--ink);cursor:pointer;white-space:nowrap}\n.gbt button.p{background:var(--pri);color:#fff}\n.gbt button:focus-visible{outline:2px solid var(--pri);outline-offset:2px}\n';
     root.innerHTML = `<style>${CSS_TEXT}${FEST_CSS}</style>
 <div class="snowfall" aria-hidden="true">${Array.from({ length: 16 }, (_, i) => `<i style="left:${(i * 6.4 + ((i * 37) % 5)) % 100}%;font-size:${9 + ((i * 7) % 9)}px;opacity:${0.45 + ((i * 3) % 5) / 10};animation-duration:${11 + ((i * 5) % 9)}s;animation-delay:-${(i * 2.3) % 17}s">❄</i>`).join("")}</div>
 <div class="dock" role="toolbar" aria-label="${esc(T.app)}">
@@ -1152,7 +1152,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
     // 面板两种内容：res = 这页的检测结果，cfg = 设置
     let mode = "cfg";
     let personaHandle = null;
-    let pTab = "rep"; // 成分报告面板当前页：rep 报告 / greet 圣诞祝福
+    let sheet = null; // 分享选择弹层：{ sel: "rep" | "greet", rep: dataURL, greet: dataURL | null }
     function togglePanel(show = !panel.classList.contains("show"), m = mode) {
       mode = m;
       panel.classList.toggle("pw", mode === "persona");
@@ -1171,7 +1171,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
       repaintPill();
     }
     function openPersona(h) {
-      if (personaHandle !== h) pTab = "rep";
+      sheet = null;
       personaHandle = h;
       togglePanel(true, "persona");
     }
@@ -1180,19 +1180,41 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 
     // 圣诞限定卡：用 TA 最近帖子的口吻写一句圣诞祝福
     const COPY_IC = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';
-    // 祝福页：返回 [卡片, 底部按钮栏]。底部只有一个蓝色主按钮
-    function greetPage(h) {
+    function greetCard(h) {
+      if (!festive()) return "";
       const me = myHandle() === h.toLowerCase();
       const g = greets.get(h);
-      const hd = `<div class="gh">${esc(me ? T.gTitleMe : T.gTitle)}</div>`;
-      if (!llmReady()) return [`<div class="pn">${hd}<p class="gp">${esc(T.gNeedLlm)}</p><button class="sbtn" data-act="gfix">${esc(T.gSetup)}</button></div>`, ""];
-      if (!g) return [`<div class="pn">${hd}<p class="gp" style="margin-bottom:0">${esc(me ? T.gPMe : T.gP)}</p></div>`, `<div class="btns"><button class="prim" data-act="gwrite">${esc(T.gGo)}</button></div>`];
-      if (g.status === "wait") return [`<div class="pn">${hd}<div class="msg n" style="margin-top:8px">${esc(me ? T.gWaitMe : T.gWait)}</div><div class="sk"></div><div class="sk" style="width:86%"></div><div class="sk" style="width:60%"></div></div>`, ""];
-      if (g.status === "err") return [`<div class="pn">${hd}<div class="msg e" style="margin:8px 0">${ICON.err}<span>${esc(g.code === "few" ? T.gFew : g.code && T.err[g.code] && typeof T.err[g.code] === "string" ? T.err[g.code] : T.gErr)}</span></div>${g.code === "few" ? "" : `<button class="sbtn" data-act="gwrite">${esc(T.retry)}</button>`}</div>`, ""];
-      return [
-        `<div class="pn">${hd}<div class="gq">${esc(g.text)}</div><div class="gai">🤖 <b>${esc(T.gAi)}</b>· ${esc(me ? T.gAiMe : T.gAiThem)}</div></div>`,
-        `<div class="btns zb"><button class="prim" data-act="gshare">${esc(T.gShare)}</button>${me ? `<button class="ghost" data-act="gpost">${esc(T.gPost)}</button>` : ""}<button class="ghost" data-act="gcopy">${COPY_IC}${esc(T.gCopy)}</button><button class="ghost" data-act="gwrite">${esc(T.gAgain)}</button></div>`,
-      ];
+      const hd = `<div class="gh">🎄 ${esc(me ? T.gTitleMe : T.gTitle)}</div>`;
+      if (!llmReady()) return `<div class="pn">${hd}<p class="gp">${esc(T.gNeedLlm)}</p><button class="sbtn" data-act="gfix">${esc(T.gSetup)}</button></div>`;
+      if (!g) return `<div class="pn">${hd}<p class="gp">${esc(me ? T.gPMe : T.gP)}</p><button class="sbtn" data-act="gwrite" style="width:100%;box-sizing:border-box;text-align:center">🎁 ${esc(T.gGo)}</button></div>`;
+      if (g.status === "wait") return `<div class="pn">${hd}<div class="msg n" style="margin-top:8px">${esc(me ? T.gWaitMe : T.gWait)}</div><div class="sk"></div><div class="sk" style="width:86%"></div><div class="sk" style="width:60%"></div></div>`;
+      if (g.status === "err") return `<div class="pn">${hd}<div class="msg e" style="margin:8px 0">${ICON.err}<span>${esc(g.code === "few" ? T.gFew : g.code && T.err[g.code] && typeof T.err[g.code] === "string" ? T.err[g.code] : T.gErr)}</span></div>${g.code === "few" ? "" : `<button class="sbtn" data-act="gwrite">${esc(T.retry)}</button>`}</div>`;
+      const why = g.why?.length ? `<div class="yw"><b>${esc(me ? T.gWhyMe : T.gWhy)}</b>${g.why.map((w) => `<p>${esc(w)}</p>`).join("")}</div>` : "";
+      return `<div class="pn">${hd}<div class="gq">${esc(g.text)}</div>${why}<div class="gai">🤖 <b>${esc(T.gAi)}</b>· ${esc(me ? T.gAiMe : T.gAiThem)}</div><div class="gbt">${me ? `<button class="p" data-act="gpost">${esc(T.gPost)}</button>` : ""}<button data-act="gcopy">${COPY_IC}${esc(T.gCopy)}</button><button data-act="gwrite">${esc(T.gAgain)}</button></div></div>`;
+    }
+    // 分享选择弹层：两张真实缩略图 + 名字 + 一句说明
+    function sheetHtml() {
+      if (!sheet) return "";
+      const opt = (k, name, desc, src, off) =>
+        `<button class="so${sheet.sel === k ? " on" : ""}${off ? " off" : ""}" data-act="shsel" data-t="${k}" role="radio" aria-checked="${sheet.sel === k}"${off ? " disabled" : ""}>${sheet.sel === k ? '<span class="ck">✓</span>' : ""}${src ? `<img src="${src}" alt="">` : '<span class="ph">🎄</span>'}<b>${esc(name)}</b><small>${esc(desc)}</small></button>`;
+      return `<div class="sh" role="dialog" aria-label="${esc(T.shPick)}"><div class="shh"><b>${esc(T.shPick)}</b><button class="cb" data-act="shx" aria-label="${esc(T.close)}">${ICON.x}</button></div><div class="sos" role="radiogroup">${opt("rep", T.shRep, T.shRepD, sheet.rep)}${opt("greet", T.shGreet, sheet.greet ? T.shGreetD : T.shGreetOff, sheet.greet, !sheet.greet)}</div><button class="prim" data-act="shsave" style="width:100%;box-sizing:border-box">${esc(sheet.sel === "greet" ? T.shSaveGreet : T.shSaveRep)}</button></div>`;
+    }
+    const thumbOf = (c) => {
+      const t = document.createElement("canvas");
+      t.width = 480;
+      t.height = 270;
+      t.getContext("2d").drawImage(c, 0, 0, 480, 270);
+      return t.toDataURL("image/jpeg", 0.85);
+    };
+    async function openSheet(h) {
+      const p = personas.get(h);
+      if (p?.status !== "done") return;
+      const g = greets.get(h);
+      const me = myHandle() === h.toLowerCase();
+      const [rc, gc] = await Promise.all([drawShare(h, p), g?.status === "done" ? drawGreeting(h, p, g.text, me, g.why) : null]);
+      if (personaHandle !== h) return;
+      sheet = { sel: "rep", rep: thumbOf(rc), greet: gc ? thumbOf(gc) : null };
+      refreshPersona();
     }
     async function writeGreeting(h) {
       const p = personas.get(h);
@@ -1206,7 +1228,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
       } catch (e) {
         console.warn("[AI score]", e);
       }
-      greets.set(h, r?.text ? { status: "done", text: r.text, model: r.model } : { status: "err", code: r?.error?.code });
+      greets.set(h, r?.text ? { status: "done", text: r.text, why: Array.isArray(r.why) ? r.why : [], model: r.model } : { status: "err", code: r?.error?.code });
       refreshPersona();
     }
     async function copyText(text) {
@@ -1243,16 +1265,9 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
       if (tags) mid += `<div class="lb"><span>${esc(T.pTags)}</span></div><div class="tags">${tags}</div>`;
       if (r.roast) mid += `<div class="lb"${tags ? ' style="margin-top:12.5px"' : ""}><span>${esc(T.pRoast)}</span></div><p class="roast">${esc(r.roast)}</p>`;
       const by = r.source === "llm" ? T.pBy(prettyModel(r.model)) : T.pByLocal;
-      const fest = festive();
-      const tab = fest ? pTab : "rep";
-      const tabs = fest ? `<div class="zt" role="tablist">${[["rep", T.pTabRep], ["greet", T.pTabGreet]].map(([k, t]) => `<button role="tab" aria-selected="${tab === k}" class="${tab === k ? "on" : ""}" data-act="ptab" data-t="${k}">${esc(t)}</button>`).join("")}</div>` : "";
-      if (tab === "greet") {
-        const [card, bar] = greetPage(h);
-        return `${hd}${tabs}${card}${bar}`;
-      }
-      return `${hd}${tabs}<div class="pn">${who}<div class="vrd"><div><div class="ttl" style="color:var(--t${lv})">${esc(title)}</div><div class="sub">${esc(desc)}</div></div><div class="pbig">${r.score}<small>${esc(T.pAvg)}</small></div></div><div class="trk"><span class="knob" style="left:${r.score}%;--kc:var(--s${lv})"></span></div></div>
-${mid ? `<div class="pn">${mid}</div>` : ""}<div class="pn">${labelHtml(r, p.n)}</div>
-<div class="btns"><button class="prim" data-act="pshare">${esc(T.pShare)}</button><button class="ghost" data-act="pretry">${esc(T.pAgain)}</button></div><div class="ff"><span>${esc(by)}</span></div>`;
+      return `${hd}<div class="pn">${who}<div class="vrd"><div><div class="ttl" style="color:var(--t${lv})">${esc(title)}</div><div class="sub">${esc(desc)}</div></div><div class="pbig">${r.score}<small>${esc(T.pAvg)}</small></div></div><div class="trk"><span class="knob" style="left:${r.score}%;--kc:var(--s${lv})"></span></div></div>
+${mid ? `<div class="pn">${mid}</div>` : ""}<div class="pn">${labelHtml(r, p.n)}</div>${greetCard(h)}
+<div class="btns"><button class="prim" data-act="pshare">${esc(T.pShare)}</button><button class="ghost" data-act="pretry">${esc(T.pAgain)}</button></div><div class="ff"><span>${esc(by)}</span></div>${sheetHtml()}`;
     }
 
     // 「本地规则」和各家大模型放在同一个下拉列表里
@@ -1486,19 +1501,33 @@ ${mid ? `<div class="pn">${mid}</div>` : ""}<div class="pn">${labelHtml(r, p.n)}
       }
       if (act === "stop") return stop();
       if (act === "pretry") return runPersona(personaHandle, true);
-      if (act === "pshare") return shareImage(personaHandle);
-      if (act === "ptab") {
-        pTab = t.dataset.t === "greet" ? "greet" : "rep";
+      if (act === "pshare") return festive() ? openSheet(personaHandle) : shareImage(personaHandle);
+      if (act === "shx") {
+        sheet = null;
         return refreshPersona();
+      }
+      if (act === "shsel") {
+        if (sheet && (t.dataset.t === "rep" || sheet.greet)) sheet.sel = t.dataset.t === "greet" ? "greet" : "rep";
+        return refreshPersona();
+      }
+      if (act === "shsave") {
+        const sel = sheet?.sel;
+        sheet = null;
+        refreshPersona();
+        if (sel === "greet") {
+          const g = greets.get(personaHandle);
+          if (g?.status !== "done") return;
+          return saveCanvas(await drawGreeting(personaHandle, personas.get(personaHandle), g.text, myHandle() === personaHandle.toLowerCase(), g.why), `xmas-greeting-${personaHandle}.png`);
+        }
+        return shareImage(personaHandle);
       }
       if (act === "gfix") return togglePanel(true, "cfg");
       if (act === "gwrite") return writeGreeting(personaHandle);
-      if (act === "gcopy" || act === "gpost" || act === "gshare") {
+      if (act === "gcopy" || act === "gpost") {
         const g = greets.get(personaHandle);
         if (g?.status !== "done") return;
         const me = myHandle() === personaHandle.toLowerCase();
         if (act === "gpost") return chrome.runtime.sendMessage({ type: "openUrl", url: "https://x.com/intent/post?text=" + encodeURIComponent(g.text) });
-        if (act === "gshare") return saveCanvas(await drawGreeting(personaHandle, personas.get(personaHandle), g.text, me), `xmas-greeting-${personaHandle}.png`);
         // 复制别人的：末尾带上「AI 模仿」说明，避免被当成本人原话
         await copyText(me ? g.text : `${g.text}\n\n${T.gNote(personaHandle)}`);
         return toast(T.gCopied);
@@ -2101,7 +2130,7 @@ ${mid ? `<div class="pn">${mid}</div>` : ""}<div class="pn">${labelHtml(r, p.n)}
       return out.slice(0, max);
     }
     // 圣诞祝福分享图
-    async function drawGreeting(handle, p, text, me) {
+    async function drawGreeting(handle, p, text, me, why = []) {
       await Promise.all([`600 20px ${FUI}`, `400 20px ${FUI}`, `500 20px ${FUI}`].map((f) => document.fonts.load(f).catch(() => {})));
       const [avatar, logoBmp] = await Promise.all([bitmapOf(p.avatar), bitmapOf(chrome.runtime.getURL("icons/icon-128.png"))]);
       const c = document.createElement("canvas");
@@ -2162,15 +2191,34 @@ ${mid ? `<div class="pn">${mid}</div>` : ""}<div class="pn">${labelHtml(r, p.n)}
       do {
         ctx.font = `400 ${fs}px ${FUI}`;
         lines = wrapPara(ctx, text, W, 40);
-      } while (lines.length * fs * 1.5 > 400 && (fs -= 2) >= 16);
+      } while (lines.length * fs * 1.5 > (why.length ? 290 - why.length * 4 : 400) && (fs -= 2) >= 15);
       const lh = fs * 1.5;
-      const y0 = Math.max(96, Math.round(96 + (430 - lines.length * lh) / 2));
+      const y0 = why.length ? 72 : Math.max(96, Math.round(96 + (430 - lines.length * lh) / 2));
       ctx.fillStyle = "#1f7a5c";
       ctx.font = `700 72px Georgia, serif`;
       ctx.fillText("“", LW + 50, y0 + 44);
       ctx.fillStyle = "#0f1012";
       ctx.font = `400 ${fs}px ${FUI}`;
       lines.forEach((l, i) => ctx.fillText(l, X, y0 + fs + i * lh));
+      if (why.length) {
+        // 为什么这像 TA：模型总结的两三条写法特征
+        const bh = 48 + why.length * 30;
+        const by = Math.min(Math.round(y0 + fs + lines.length * lh + 6), 546 - bh);
+        ctx.fillStyle = "#eef6f2";
+        rr(ctx, LW + 50, by, 1200 - LW - 110, bh, 16);
+        ctx.fill();
+        ctx.fillStyle = "#1f7a5c";
+        ctx.font = `600 17px ${FUI}`;
+        ctx.fillText(me ? T.gWhyMe : T.gWhy, LW + 70, by + 30);
+        why.forEach((w, i) => {
+          ctx.fillStyle = "#1f7a5c";
+          ctx.font = `400 13px ${FUI}`;
+          ctx.fillText("✦", LW + 70, by + 58 + i * 30);
+          ctx.fillStyle = "#0f1012";
+          ctx.font = `400 19px ${FUI}`;
+          ctx.fillText(wrapLines(ctx, w, 1200 - LW - 180, 1)[0] ?? "", LW + 92, by + 59 + i * 30);
+        });
+      }
       // 去不掉的「AI 模仿」说明
       ctx.font = `400 17px ${FUI}`;
       const note = "🤖 " + T.gShareAi(handle);
@@ -2187,7 +2235,7 @@ ${mid ? `<div class="pn">${mid}</div>` : ""}<div class="pn">${labelHtml(r, p.n)}
       const bw = ctx.measureText(T.app).width;
       ctx.fillStyle = "#536471";
       ctx.font = `400 15px ${FUI}`;
-      ctx.fillText(" · " + T.gLim, LW + 88 + bw, 640);
+      ctx.fillText(" · " + T.gTry, LW + 88 + bw, 640);
       xGift(ctx, 1040, 596, 52, "#e0304a");
       xGift(ctx, 1088, 610, 40, "#1f7a5c");
       xGift(ctx, 1124, 614, 36, "#3b8bf6");
