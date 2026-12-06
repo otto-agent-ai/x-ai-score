@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<style>
+  @font-face{font-family:"XAI Outfit";font-weight:400;src:url(fonts/outfit-latin-400-normal.woff2) format("woff2")}
+  @font-face{font-family:"XAI Outfit";font-weight:500;src:url(fonts/outfit-latin-500-normal.woff2) format("woff2")}
+  :root{--ink:#0f1419;--sub:#536471;--frame:#eef0f4;--panel:#fff;--pri:#3b8bf6;--pri2:#2f7ef0;--bsh:0 1px 2px rgba(16,24,40,.06),0 4px 12px rgba(16,24,40,.07)}
+  @media (prefers-color-scheme: dark){:root{--ink:#e7e9ea;--sub:#8b98a5;--frame:#16181c;--panel:#000;--bsh:0 0 0 1px #2f3336}}
+  body{width:280px;margin:0;padding:8px;background:var(--frame);color:var(--ink);font:15px/20px "XAI Outfit",-apple-system,"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+  .hd{display:flex;align-items:center;gap:12px;padding:6px 8px 10px}
+  .hd img{width:36px;height:36px;border-radius:22%}
+  h1{margin:0;font-size:19px;font-weight:500}
+  .pn{background:var(--panel);border-radius:20px;padding:14px 16px;font-size:13px;line-height:18px;color:var(--sub);margin-bottom:8px}
+  button{all:unset;box-sizing:border-box;display:block;width:100%;text-align:center;padding:14px 0;border-radius:999px;cursor:pointer;font-size:15px}
+  button:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+  #run{background:linear-gradient(var(--pri),var(--pri2));color:#fff;font-weight:500;box-shadow:0 6px 16px -6px rgba(59,139,246,.7)}
+  #set{margin-top:8px;background:var(--panel);box-shadow:var(--bsh)}
+  #msg{margin-top:10px;font-size:12px;color:var(--sub);text-align:center}
+  #msg:empty{display:none}
+</style>
+</head>
+<body>
+  <div class="hd"><img src="icons/icon-48.png" alt=""><h1 id="title"></h1></div>
+  <div class="pn" id="hint"></div>
+  <button id="run"></button>
+  <button id="set"></button>
+  <div id="msg" role="status"></div>
+  <script src="popup.js"></script>
+</body>
+</html>

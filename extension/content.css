@@ -1,0 +1,64 @@
+/* 作用在 X 自己的 DOM 上：浓度标签、划线、折叠。全部加 xai 前缀。 */
+@font-face { font-family: "XAI Barlow"; font-weight: 600; font-display: swap; src: url("chrome-extension://__MSG_@@extension_id__/fonts/barlow-condensed-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "XAI Outfit"; font-weight: 400; font-display: swap; src: url("chrome-extension://__MSG_@@extension_id__/fonts/outfit-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "XAI Outfit"; font-weight: 500; font-display: swap; src: url("chrome-extension://__MSG_@@extension_id__/fonts/outfit-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "XAI Outfit"; font-weight: 600; font-display: swap; src: url("chrome-extension://__MSG_@@extension_id__/fonts/outfit-latin-600-normal.woff2") format("woff2"); }
+
+:root {
+  --xai-s0: #14a395; --xai-s1: #86bf3c; --xai-s2: #f2be1a; --xai-s3: #f5891f; --xai-s4: #e0245e;
+  --xai-soft: #f7f9f9; --xai-card: #fff; --xai-sub: #536471; --xai-ink: #0f1419; --xai-off: #e6ecf0; --xai-line: #eff3f4; --xai-blue: #1d9bf0;
+  --xai-a: 40%; --xai-a3: 45%; --xai-focus: 12%;
+}
+:root[data-xai-theme="dim"] { --xai-soft: #1e2732; --xai-card: #15202b; --xai-sub: #8b98a5; --xai-ink: #f7f9f9; --xai-off: #38444d; --xai-line: #38444d; --xai-a: 60%; --xai-a3: 60%; --xai-focus: 24%; }
+:root[data-xai-theme="dark"] { --xai-soft: #16181c; --xai-card: #000; --xai-sub: #71767b; --xai-ink: #e7e9ea; --xai-off: #2f3336; --xai-line: #2f3336; --xai-a: 60%; --xai-a3: 60%; --xai-focus: 24%; }
+
+/* 浓度标签：一个圆点 + AI 浓度 + 分数 */
+.xai-chip {
+  all: unset; box-sizing: border-box; height: 26px; white-space: nowrap; display: inline-flex; align-items: center; gap: 8px;
+  margin: 10px 0 2px; padding: 0 10px 0 11px; border-radius: 999px; background: var(--xai-soft); cursor: pointer; width: fit-content;
+  color: var(--xai-sub); font: 400 13px/1 TwitterChirp, -apple-system, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+}
+.xai-chip:hover { background: color-mix(in srgb, var(--xai-sub) 14%, var(--xai-soft)); }
+.xai-chip:focus-visible { outline: 2px solid var(--xai-blue); outline-offset: 2px; }
+.xai-chip.xai-on { box-shadow: 0 0 0 2px var(--xai-blue) inset; background: var(--xai-card); }
+.xai-chip b { font: 600 17px/1 "XAI Barlow", "Barlow Condensed", "DIN Condensed", system-ui, sans-serif; color: var(--xai-ink); font-variant-numeric: tabular-nums; }
+.xai-chip em { font-style: normal; font-size: 11px; padding: 2px 5px; border-radius: 4px; background: var(--xai-line); color: var(--xai-sub); }
+.xai-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--xai-off); flex: none; }
+:is(.xai-chip,.xai-pchip)[data-lv="0"] .xai-dot { background: var(--xai-s0); }
+:is(.xai-chip,.xai-pchip)[data-lv="1"] .xai-dot { background: var(--xai-s1); }
+:is(.xai-chip,.xai-pchip)[data-lv="2"] .xai-dot { background: var(--xai-s2); }
+:is(.xai-chip,.xai-pchip)[data-lv="3"] .xai-dot { background: var(--xai-s3); }
+:is(.xai-chip,.xai-pchip)[data-lv="4"] .xai-dot { background: var(--xai-s4); }
+.xai-chip[data-lv="wait"] .xai-dot, .xai-pchip[data-lv="wait"] .xai-dot { animation: xai-pulse 1.2s ease-in-out infinite; }
+@keyframes xai-pulse { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .xai-chip[data-lv="wait"] .xai-dot, .xai-pchip[data-lv="wait"] .xai-dot { animation: none; } }
+
+/* 可疑句子：粗下划线（CSS Custom Highlight，不改 X 的 DOM） */
+::highlight(xai-l4) { text-decoration: underline 4px color-mix(in srgb, var(--xai-s4) var(--xai-a), transparent); text-underline-offset: 2px; text-decoration-skip-ink: none; }
+::highlight(xai-l3) { text-decoration: underline 4px color-mix(in srgb, var(--xai-s3) var(--xai-a3), transparent); text-underline-offset: 2px; text-decoration-skip-ink: none; }
+::highlight(xai-focus) { background-color: color-mix(in srgb, var(--xai-s4) var(--xai-focus), transparent); }
+
+[data-xai-fold="1"] { filter: blur(5px); opacity: .55; max-height: 3.2em; overflow: hidden; transition: filter .2s, opacity .2s; }
+
+/* 个人主页上的「测测 TA 的成分」入口 */
+.xai-pchip {
+  all: unset; box-sizing: border-box; height: 30px; white-space: nowrap; display: inline-flex; align-items: center; gap: 7px; align-self: flex-start;
+  margin: 12px 0 0; padding: 0 13px 0 11px; border-radius: 999px; background: var(--xai-soft); cursor: pointer; width: fit-content;
+  color: var(--xai-sub); font: 400 14px/1 TwitterChirp, -apple-system, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+}
+.xai-mix { display: inline-block; width: 10px; height: 10px; border-radius: 50%; flex: none; background: conic-gradient(var(--xai-s0), var(--xai-s1), var(--xai-s2), var(--xai-s3), var(--xai-s4), var(--xai-s0)); }
+.xai-pchip b { font-weight: 700; color: var(--xai-ink); }
+.xai-pchip .xai-n { font: 600 18px/1 "XAI Barlow", "Barlow Condensed", "DIN Condensed", system-ui, sans-serif; color: var(--xai-ink); font-variant-numeric: tabular-nums; }
+.xai-pchip:hover { background: color-mix(in srgb, var(--xai-sub) 14%, var(--xai-soft)); }
+.xai-pchip:focus-visible { outline: 2px solid var(--xai-blue); outline-offset: 2px; }
+.xai-pchip.xai-on { box-shadow: 0 0 0 2px var(--xai-blue) inset; background: var(--xai-card); }
+
+/* ---------- 圣诞限定（12 月 1 日到 1 月 1 日，设置里可关）：只加形状，分数颜色不变 ---------- */
+html[data-xai-fest] :is(.xai-chip,.xai-pchip) { position: relative; }
+html[data-xai-fest] :is(.xai-chip,.xai-pchip):is([data-lv="0"],[data-lv="1"],[data-lv="2"],[data-lv="3"],[data-lv="4"]) .xai-dot { position: relative; width: 10px; height: 10px; margin-top: 3px; background-image: radial-gradient(circle at 35% 35%, rgba(255,255,255,.8) 0 1.5px, transparent 2px); }
+html[data-xai-fest] :is(.xai-chip,.xai-pchip):is([data-lv="0"],[data-lv="1"],[data-lv="2"],[data-lv="3"],[data-lv="4"]) .xai-dot::before { content: ""; position: absolute; left: 3px; top: -3px; width: 4px; height: 3px; border-radius: 1px 1px 0 0; background: #e8b04a; }
+html[data-xai-fest] :is(.xai-chip,.xai-pchip):is([data-lv="0"],[data-lv="1"],[data-lv="2"],[data-lv="3"],[data-lv="4"])::before { content: ""; position: absolute; left: 11px; right: 15px; top: -1px; height: 8px; background: url("data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2296%22 height=%2220%22 viewBox=%220 0 96 20%22%3E%3Cpath d=%22M0 0H96V7Q90 19 82 7Q76 13 70 7Q62 20 52 7Q47 12 42 7Q34 17 26 7Q20 12 14 7Q7 16 0 7Z%22 fill=%22white%22/%3E%3C/svg%3E") left top / auto 8px repeat-x; filter: drop-shadow(0 1px .5px rgba(16,24,40,.2)); pointer-events: none; }
+html[data-xai-fest] :is(.xai-chip,.xai-pchip):is([data-lv="0"],[data-lv="1"],[data-lv="2"],[data-lv="3"],[data-lv="4"])::after { position: absolute; right: -14px; top: -6px; font-size: 14px; line-height: 1; transform: rotate(12deg); pointer-events: none; }
+html[data-xai-fest] :is(.xai-chip,.xai-pchip):is([data-lv="0"],[data-lv="1"])::after { content: "⛄"; }
+html[data-xai-fest] :is(.xai-chip,.xai-pchip):is([data-lv="2"],[data-lv="3"])::after { content: "🎁"; }
+html[data-xai-fest] :is(.xai-chip,.xai-pchip)[data-lv="4"]::after { content: "🤖"; }

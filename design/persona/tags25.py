@@ -1,0 +1,30 @@
+# (id, emoji, color, zh, zh desc, en, en desc, group)
+G_ZH=['AI 味和套路','高频、短、爱玩梗','嗓门大','长、严谨、发得少','短、神秘、唱空','其他常见']
+G_EN=['AI flavor and formulas','High volume, short, memes','Loud','Long, careful, rare','Short, cryptic, bearish','Other regulars']
+TAGS=[
+('hype','📣','#e0245e','营销号复读机','✅ 列表、🚀、「Here\'s the thing」开头','LinkedIn Brain','✅ lists, 🚀, "Here\'s the thing" openers',0),
+('jargon','🧩','#7c5cff','黑话十级','底层逻辑、赋能、抓手、闭环','Buzzword Bingo','Leverage, synergy, unlock, ecosystem',0),
+('yesman','🙌','#f5891f','捧哏机器人','回复都是「非常认同！」式附和','Reply Guy','"This." "So true." "Couldn\'t agree more."',0),
+('gm','☀️','#c98a00','GM 打卡机','每天准时 GM / 早安','GM Farmer','Clocks in with a GM every single morning',0),
+('translator','🌐','#3b8bf6','翻译腔搬运工','大量搬运，读起来像机翻','Copypasta Chef','Reposts everything, lightly reheated',0),
+('unhinged','🤪','#14a395','发疯文学家','哈哈哈、语无伦次，人味拉满','Certified Unhinged','lmaooo, no punctuation, peak human energy',0),
+('support','🎧','#536471','AI 客服脸','永远礼貌、中立、不带情绪','HR-Approved','Polite, neutral, zero feelings detected',0),
+('oneword','💬','#0ea5e9','一字回复侠','回复只有「Yes」「True」「!!」','One-Word Wonder','"Yes" "True" "!!" "Concerning"',1),
+('meme','🃏','#d946ef','梗图搬运工','十条里一半是梗图和转发','Meme Dealer','Half the feed is memes and reposts',1),
+('online','🏄','#06b6d4','高强度冲浪','一天几十条，随时在线','Chronically Online','Dozens of posts a day, never logs off',1),
+('plug','🛒','#ea580c','自家带货王','三句不离自己的产品','Shameless Plugger','Every post circles back to their own product',1),
+('caps','📢','#dc2626','全大写播音员','整句大写，像在喊','CAPS LOCK ENJOYER','WHOLE SENTENCES, LIKE THIS',2),
+('exclaim','❗','#e11d48','感叹号批发商','每句话都以 !!! 结尾','Exclamation Hoarder','Ends every sentence with !!!',2),
+('superl','🏆','#b45309','史上最强体','「最好的」「史上最大」「前所未有」','Superlative Addict','The best, the biggest, like never before',2),
+('essay','📜','#92400e','小作文作家','一条顶别人十条，动不动上千字','Wall-of-Text Architect','One post, 1,000 words, zero line breaks spared',3),
+('caveat','⚖️','#475569','免责声明达人','「值得注意的是」，句句留余地','Caveat Collector','"To be clear," "that said," "it depends"',3),
+('lurker','🤿','#0369a1','深海潜水员','半年冒一次泡，一发就是大事','Professional Lurker','Surfaces twice a year, and it\'s always big',3),
+('vague','🔮','#7e22ce','谜语人','一句话没头没尾，全靠读者猜','Vagueposter','One cryptic line. No context. You figure it out.',4),
+('doom','🌋','#9f1239','末日预言家','泡沫、崩盘、「历史会重演」','Doomposter','Bubbles, crashes, "this ends badly"',4),
+('chart','📉','#0f766e','甩图不解释','扔一张图表就走，一个字不说','Chart, No Context','Drops a chart and leaves without a word',4),
+('shill','💰','#ca8a04','喊单带货王','$代币、100x、「现在上车」','Bag Pumper','$TICKER, 100x, "still early"',5),
+('hook','🪝','#4f46e5','钩子大师','「🧵 1/」「99% 的人不知道」','Threadboi','"🧵 1/" and "99% of people don\'t know this"',5),
+('soup','🍲','#c2410c','鸡汤熬制师','每天一句人生道理','Fortune Cookie','One life lesson a day, freshly baked',5),
+('farm','🎣','#2563eb','互动乞讨者','每条结尾都问「你怎么看？👇」','Engagement Farmer','Ends every post with "Thoughts? 👇"',5),
+('humble','💅','#be185d','凡尔赛选手','看似吐槽，其实在炫耀','Humblebragger','Complains, but make it a flex',5),
+]

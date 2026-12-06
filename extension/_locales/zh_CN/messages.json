@@ -1,0 +1,1 @@
+{ "name": { "message": "AI 浓度检测 for X" }, "desc": { "message": "在 X（Twitter）上为帖子、评论、引用转发标注 AI 生成可能性。支持 Claude、OpenAI、Gemini、DeepSeek 等服务商，也可以用免费的本地规则。" }, "title": { "message": "AI 浓度检测" } }

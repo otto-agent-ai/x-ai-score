@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" xmlns:c2pa="http://c2pa.org/manifest">
+<defs>
+<linearGradient id="a2bg" x1="0.1" y1="0" x2="0.9" y2="1"><stop offset="0" stop-color="#4AA6FF"/><stop offset="0.55" stop-color="#6CC0FF"/><stop offset="1" stop-color="#B2E6FF"/></linearGradient>
+<linearGradient id="a2rimg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.9"/><stop offset=".5" stop-color="#fff" stop-opacity="0.225"/><stop offset="1" stop-color="#fff" stop-opacity="0.63"/></linearGradient>
+
+<filter id="a2vol" x="-10%" y="-10%" width="120%" height="120%">
+ <feGaussianBlur in="SourceAlpha" stdDeviation="18" result="b"/>
+ <feOffset in="b" dx="-14" dy="-14" result="o1"/>
+ <feComposite in="SourceAlpha" in2="o1" operator="out" result="e1"/>
+ <feFlood flood-color="#2B6FD0" flood-opacity="0.22"/><feComposite in2="e1" operator="in" result="s1"/>
+ <feOffset in="b" dx="14" dy="14" result="o2"/>
+ <feComposite in="SourceAlpha" in2="o2" operator="out" result="e2"/>
+ <feFlood flood-color="#fff" flood-opacity="0.9"/><feComposite in2="e2" operator="in" result="s2"/>
+ <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="s1"/><feMergeNode in="s2"/></feMerge>
+</filter>
+<filter id="a2drop" filterUnits="userSpaceOnUse" x="-1500" y="-1500" width="4000" height="4000">
+ <feGaussianBlur in="SourceAlpha" stdDeviation="28"/><feOffset dx="18" dy="34" result="o"/>
+ <feFlood flood-color="#0A5FC4" flood-opacity=".45"/><feComposite in2="o" operator="in" result="sh"/>
+ <feGaussianBlur in="SourceAlpha" stdDeviation="6"/><feOffset dy="6" result="o3"/>
+ <feFlood flood-color="#0A5FC4" flood-opacity=".35"/><feComposite in2="o3" operator="in" result="sh2"/>
+ <feMerge><feMergeNode in="sh"/><feMergeNode in="sh2"/><feMergeNode in="SourceGraphic"/></feMerge>
+</filter>
+<filter id="a2b6" filterUnits="userSpaceOnUse" x="-1500" y="-1500" width="4000" height="4000"><feGaussianBlur stdDeviation="6"/></filter>
+<filter id="a2b14" filterUnits="userSpaceOnUse" x="-1500" y="-1500" width="4000" height="4000"><feGaussianBlur stdDeviation="14"/></filter>
+<filter id="a2b30" filterUnits="userSpaceOnUse" x="-1500" y="-1500" width="4000" height="4000"><feGaussianBlur stdDeviation="30"/></filter>
+<filter id="a2b60" filterUnits="userSpaceOnUse" x="-1500" y="-1500" width="4000" height="4000"><feGaussianBlur stdDeviation="60"/></filter>
+<clipPath id="a2tile"><rect width="1024" height="1024" rx="232"/></clipPath>
+
+<linearGradient id="a2tint" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.4"/><stop offset=".55" stop-color="#fff" stop-opacity="0.22"/><stop offset="1" stop-color="#fff" stop-opacity="0.11"/></linearGradient>
+<linearGradient id="a2dip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2FE0C2"/><stop offset=".3" stop-color="#B9EC4A"/><stop offset=".55" stop-color="#FFD02E"/><stop offset=".78" stop-color="#FF8A3D"/><stop offset="1" stop-color="#FF3E86"/></linearGradient>
+<linearGradient id="a2cglass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset="1" stop-color="#fff" stop-opacity=".10"/></linearGradient>
+<linearGradient id="a2rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset=".45" stop-color="#fff" stop-opacity=".25"/><stop offset=".8" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity=".95"/></linearGradient>
+<linearGradient id="a2spark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8FD3FF"/><stop offset="1" stop-color="#1D7BF2"/></linearGradient>
+<linearGradient id="a2cast" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B63D6" stop-opacity=".28"/><stop offset="1" stop-color="#0B63D6" stop-opacity="0"/></linearGradient>
+<clipPath id="a2sc"><rect x="-140" y="-320" width="280" height="640" rx="64" transform="translate(450 560) rotate(-38)"/></clipPath>
+<clipPath id="a2scl"><rect x="-140" y="-320" width="280" height="640" rx="64"/></clipPath>
+<clipPath id="a2cc"><rect x="-185" y="-235" width="370" height="470" rx="110" transform="translate(640 430) rotate(28)"/></clipPath>
+<filter id="a2b20" filterUnits="userSpaceOnUse" x="-1500" y="-1500" width="4000" height="4000"><feGaussianBlur stdDeviation="20"/></filter>
+<filter id="a2b40" filterUnits="userSpaceOnUse" x="-1500" y="-1500" width="4000" height="4000"><feGaussianBlur stdDeviation="40"/></filter>
+
+</defs>
+<g clip-path="url(#a2tile)">
+<rect width="1024" height="1024" fill="url(#a2bg)"/>
+<radialGradient id="a2w1" cx="200" cy="140" r="560" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<rect id="a2bgr" width="1024" height="1024" fill="url(#a2bg)"/>
+<rect width="1024" height="1024" fill="url(#a2w1)"/>
+
+<!-- soft cast shadow, lighter -->
+<path d="M360 440 L1100 1180 L1300 980 L580 260Z" fill="url(#a2cast)" filter="url(#a2b40)"/>
+<!-- colored light passing through the strip (caustic) -->
+<g transform="translate(40 60)" opacity=".55" filter="url(#a2b40)"><g transform="translate(450 560) rotate(-38)"><path d="M-200 40 C-80 10 60 70 200 30 V340 H-200Z" fill="url(#a2dip)" clip-path="url(#a2scl)"/></g></g>
+<!-- back glass card -->
+<g id="a2card" transform="translate(640 430) rotate(28)">
+ <rect x="-185" y="-235" width="370" height="470" rx="110" fill="url(#a2cglass)"/>
+ <circle cx="-80" cy="-120" r="46" fill="#fff" opacity=".8"/>
+ <rect x="-10" y="-146" width="130" height="34" rx="17" fill="#fff" opacity=".75"/>
+ <rect x="-110" y="-30" width="230" height="34" rx="17" fill="#fff" opacity=".6"/>
+ <rect x="-110" y="34" width="170" height="34" rx="17" fill="#fff" opacity=".6"/>
+</g>
+<g transform="translate(640 430) rotate(28)">
+ <rect x="-185" y="-235" width="370" height="470" rx="110" fill="none" stroke="url(#a2rim)" stroke-width="10"/>
+ <rect x="-170" y="-220" width="340" height="440" rx="96" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3"/>
+</g>
+<!-- FRONT: glass strip with backdrop blur -->
+<g clip-path="url(#a2sc)">
+ <use href="#a2bgr" filter="url(#a2b20)"/>
+ <use href="#a2card" filter="url(#a2b20)"/>
+ <rect width="1024" height="1024" fill="#fff" opacity=".08"/>
+</g>
+<g transform="translate(450 560) rotate(-38)">
+ <rect x="-140" y="-320" width="280" height="640" rx="64" fill="url(#a2tint)" filter="url(#a2vol)"/>
+ <g clip-path="url(#a2scl)">
+  <path d="M-200 40 C-80 10 60 70 200 30 V340 H-200Z" fill="url(#a2dip)" opacity="0.85"/>
+  <!-- inner glow on liquid -->
+  <path d="M-200 40 C-80 10 60 70 200 30 V120 H-200Z" fill="#fff" opacity=".35" filter="url(#a2b20)"/>
+  <path d="M-200 40 C-80 10 60 70 200 30" fill="none" stroke="#fff" stroke-width="10" opacity=".9"/>
+  <!-- refraction: bright left edge band + dark right inner edge -->
+  <rect x="-128" y="-300" width="26" height="600" rx="13" fill="#fff" opacity=".55" filter="url(#a2b6)"/>
+  <rect x="104" y="-300" width="20" height="600" rx="10" fill="#0B5FD0" opacity=".12" filter="url(#a2b6)"/>
+  <!-- caustic bright spot at bottom -->
+  <ellipse cx="60" cy="270" rx="70" ry="26" fill="#fff" opacity=".55" filter="url(#a2b14)"/>
+ </g>
+ <!-- crisp glass rim + inner refraction line -->
+ <rect x="-140" y="-320" width="280" height="640" rx="64" fill="none" stroke="url(#a2rim)" stroke-width="10"/>
+ <rect x="-124" y="-304" width="248" height="608" rx="50" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="3"/>
+ <!-- specular streak -->
+ <path d="M-100 -286 Q-118 -260 -118 -200" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/>
+ <!-- AI sparkle, glassy -->
+ <g>
+  <path d="M0 -246 C12.672 -179.56799999999998 29.567999999999998 -162.672 96 -150 C29.567999999999998 -137.328 12.672 -120.432 0 -54 C-12.672 -120.432 -29.567999999999998 -137.328 -96 -150 C-29.567999999999998 -162.672 -12.672 -179.56799999999998 0 -246Z" fill="url(#a2spark)" opacity=".92" filter="url(#a2vol)"/>
+  <path d="M-14 -200 C-9.512 -176.472 -3.5280000000000005 -170.488 20 -166 C-3.5280000000000005 -161.512 -9.512 -155.528 -14 -132 C-18.488 -155.528 -24.472 -161.512 -48 -166 C-24.472 -170.488 -18.488 -176.472 -14 -200Z" fill="#fff" opacity=".7"/>
+ </g>
+</g>
+<!-- tiny glints -->
+<path d="M820 210 C825.28 237.68 832.32 244.72 860 250 C832.32 255.28 825.28 262.32 820 290 C814.72 262.32 807.68 255.28 780 250 C807.68 244.72 814.72 237.68 820 210Z" fill="#fff" opacity=".9"/>
+<circle cx="250" cy="820" r="12" fill="#fff" opacity=".6"/>
+
+<!-- glass tile edge: soft inner bevel -->
+<rect x="10" y="10" width="1004" height="1004" rx="224" fill="none" stroke="url(#a2rimg)" stroke-width="20" filter="url(#a2b6)"/>
+<rect x="4" y="4" width="1016" height="1016" rx="228" fill="none" stroke="url(#a2rimg)" stroke-width="6"/>
+</g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo0NGIyNGJkNC00ODdlLTQyNjItYjZiNy1lNjc0NzYwZDQ1OGEAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaIk8xDSlKFPsnurkjJuzYKoAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpkYmJkMzY5Yy05Y2Y0LTRmNDUtYjJlYi0wZmEzZWJjYTU1M2JscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNo4Cya+z10A63KdLc8rDA6XAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggiFbcWSTP6c77CG+IhrWTV080MZHtlygSKjaE/+SI3ZykZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaIdh3O6m63nz9b5vHxazyWAAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYILODCZaxgE0NUmSmdzK7AXW6G6NIWWcgE36UfXH9v1FYZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSJTZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjQ0YjI0YmQ0LTQ4N2UtNDI2Mi1iNmI3LWU2NzQ3NjBkNDU4YS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjhlYWU2MjYxLTQ2MzItNDE4ZS05MmI4LTk3MTI5ZmZjZGU1MHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCIVtxZJM/pzvsIb4iGtZNXTzQxke2XKBIqNoT/5IjdnKJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggQheyz6IBw7mbUM3nGFp92cYQHt9f22g52Vzm+QBWWq6iY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgggbLT/VNahVIQ2sd08TwG6Kdd+qfupvFnEmOcYcLjzfp0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQAZqWEVTinYhrS8bND7yIOY7Afo5ULQoeE3DeqPv0OTXtInivnQkyDtG4leRsdnLHe43qAV05QohZha/XVJvn3s=</c2pa:manifest></metadata></svg>
