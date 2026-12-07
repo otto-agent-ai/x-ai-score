@@ -1,5 +1,7 @@
 # AI 浓度检测 for X（v0.5.10）
 
+由 [Otto](https://github.com/otto-agent-ai) 出品。
+
 [English](README.md)
 
 在 x.com 上给每条帖子、评论、引用转发（以及 X 长文章）标注 AI 生成可能性。界面按设计画板（S0–S4、F0–F4）实现，中英文跟随浏览器语言。
@@ -136,7 +138,7 @@
 - 悬浮按钮、设置面板、评分卡整体缩小约 30%。
 
 ## 安装
-1. 在 [最新 Release](https://github.com/niceSui/x-ai-detector/releases/latest) 下载 `x-ai-detector-vX.Y.Z.zip` 并解压，得到 `extension` 文件夹。
+1. 在 [最新 Release](https://github.com/otto-agent-ai/x-ai-detector/releases/latest) 下载 `x-ai-detector-vX.Y.Z.zip` 并解压，得到 `extension` 文件夹。
 2. Chrome 打开 `chrome://extensions`，右上角打开「开发者模式」。
 3. 点「加载已解压的扩展程序」，选 `extension` 文件夹（升级时先移除旧版本，或在原卡片上点刷新）。
 4. 打开或刷新 x.com，页面右侧会出现悬浮按钮。

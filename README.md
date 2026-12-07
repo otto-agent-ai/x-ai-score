@@ -2,6 +2,8 @@
 
 A Chrome extension that estimates how likely each post on x.com was written by AI. It scores posts, replies, quoted posts and long-form articles, underlines the sentences that gave it away, and can write an "ingredient report" for any profile.
 
+Built by [Otto](https://github.com/otto-agent-ai).
+
 [中文说明](README.zh-CN.md)
 
 > AI detection is unreliable, especially on short text. Treat every score as a hint, not a verdict.
@@ -22,7 +24,7 @@ Scoring runs on Home, search, Explore, post pages, profiles, lists, bookmarks an
 
 The extension is not on the Chrome Web Store yet. Load it unpacked:
 
-1. Download `x-ai-detector-vX.Y.Z.zip` from the [latest release](https://github.com/niceSui/x-ai-detector/releases/latest) and unzip it. You get an `extension` folder.
+1. Download `x-ai-detector-vX.Y.Z.zip` from the [latest release](https://github.com/otto-agent-ai/x-ai-detector/releases/latest) and unzip it. You get an `extension` folder.
 2. Open `chrome://extensions` and turn on **Developer mode**.
 3. Click **Load unpacked** and select the `extension` folder.
 4. Open or refresh x.com. A floating button appears on the right edge of the page.

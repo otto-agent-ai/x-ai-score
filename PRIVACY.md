@@ -35,7 +35,7 @@ The use of information received from Chrome APIs complies with the [Chrome Web S
 
 ## Changes and contact
 
-Changes to this policy are published in this file, and the history is visible in the repository. Questions: open an issue at https://github.com/niceSui/x-ai-detector/issues.
+Changes to this policy are published in this file, and the history is visible in the repository. Questions: open an issue at https://github.com/otto-agent-ai/x-ai-detector/issues.
 
 ---
 
@@ -76,4 +76,4 @@ AI 浓度检测 for X（以下称“本插件”）是一个开源浏览器插�
 
 ## 变更与联系
 
-本政策的修改会更新在这个文件里，历史记录可以在仓库中查看。有问题请在 https://github.com/niceSui/x-ai-detector/issues 提 issue。
+本政策的修改会更新在这个文件里，历史记录可以在仓库中查看。有问题请在 https://github.com/otto-agent-ai/x-ai-detector/issues 提 issue。
