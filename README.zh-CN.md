@@ -1,6 +1,6 @@
 # AI 浓度检测 for X（v0.5.10）
 
-由 [Otto](https://github.com/otto-agent-ai) 出品。Otto 是一款戴在手表上的全天 AI 记录器。它把你说的、听到的，和你的位置、心率、压力结合在一起，告诉你这一天真正发生了什么、感受如何，而且所有数据都只保存在你的手机上。
+由 [Otto](https://github.com/otto-agent-ai) 出品。Otto 是一款基于手表的全天 AI 记录app，结合你所说、所听到的，和你的位置、心率、压力，总结你的一天，所有数据都只保存在你的手机上。
 
 [English](README.md)
 
