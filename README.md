@@ -2,7 +2,7 @@
 
 A Chrome extension that estimates how likely each post on x.com was written by AI. It scores posts, replies, quoted posts and long-form articles, underlines the sentences that gave it away, and can write an "ingredient report" for any profile.
 
-Built by [Otto](https://github.com/otto-agent-ai).
+Built by [Otto](https://github.com/otto-agent-ai). Otto is an all-day AI recorder for your watch. It pairs what you say and hear with your location, heart rate and stress, so it can tell you what actually happened in your day and how it felt, and it keeps all of it on your phone.
 
 [中文说明](README.zh-CN.md)
 
