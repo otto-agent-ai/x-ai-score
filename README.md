@@ -24,7 +24,7 @@ Scoring runs on Home, search, Explore, post pages, profiles, lists, bookmarks an
 
 The extension is not on the Chrome Web Store yet. Load it unpacked:
 
-1. Download `x-ai-detector-vX.Y.Z.zip` from the [latest release](https://github.com/otto-agent-ai/x-ai-detector/releases/latest) and unzip it. You get an `extension` folder.
+1. Download `x-ai-detector-vX.Y.Z.zip` from the [latest release](https://github.com/otto-agent-ai/x-ai-score/releases/latest) and unzip it. You get an `extension` folder.
 2. Open `chrome://extensions` and turn on **Developer mode**.
 3. Click **Load unpacked** and select the `extension` folder.
 4. Open or refresh x.com. A floating button appears on the right edge of the page.
