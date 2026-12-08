@@ -1839,7 +1839,8 @@ ${mid ? `<div class="pn">${mid}</div>` : ""}<div class="pn">${labelHtml(r, p.n)}
 
     // ---------- 分享图：1200×675，正好是 X 帖子里图片的比例（手机信息流里只有约 330pt 宽，关键信息要大） ----------
     const SHARE_BG = [["#2cc4b3", "#0b7268"], ["#9fd65a", "#4e7a16"], ["#f0b400", "#8a6a00"], ["#ffa24d", "#a8520a"], ["#ff5c8a", "#a3123f"]];
-    const FUI = '"XAI Outfit", -apple-system, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif';
+    // 中文字体：Mac 苹方 → 冬青黑 → 思源/Noto（Linux）→ Windows 微软雅黑；英文和数字仍用 Outfit
+    const FUI = '"XAI Outfit", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei", -apple-system, system-ui, sans-serif';
     const FNUM = '"XAI Barlow", "Barlow Condensed", "DIN Condensed", system-ui, sans-serif';
     async function bitmapOf(url) {
       if (!url) return null;
@@ -1852,8 +1853,15 @@ ${mid ? `<div class="pn">${mid}</div>` : ""}<div class="pn">${labelHtml(r, p.n)}
       }
     }
     // 中文按字断行，英文按词断行
+    const zhSeg = typeof Intl !== "undefined" && Intl.Segmenter ? new Intl.Segmenter("zh", { granularity: "word" }) : null;
     function wrapLines(ctx, text, width, max) {
-      const tokens = text.match(/[⺀-鿿豈-﫿＀-￯　-〿]|[^\s⺀-鿿豈-﫿＀-￯　-〿]+|\s+/g) ?? [];
+      // 中文按词断行（「一点」「每一分钱」不被拆开），词太长或浏览器不支持时退回按字
+      const tokens = [];
+      for (const t of text.match(/[⺀-鿿豈-﫿＀-￯　-〿]+|[^\s⺀-鿿豈-﫿＀-￯　-〿]+|\s+/g) ?? []) {
+        if (!/[⺀-鿿豈-﫿＀-￯　-〿]/.test(t)) tokens.push(t);
+        else if (zhSeg) for (const { segment } of zhSeg.segment(t)) segment.length > 4 ? tokens.push(...segment) : tokens.push(segment);
+        else tokens.push(...t);
+      }
       const lines = [];
       let cur = "";
       for (const t of tokens) {
@@ -2183,11 +2191,34 @@ ${mid ? `<div class="pn">${mid}</div>` : ""}<div class="pn">${labelHtml(r, p.n)}
       xLights(ctx, LW, 1200 - LW);
     }
 
+    // 段落最后一行只剩一两个字（比如「会。」）很难看：从上一行挪一个词下来，最多挪 3 次
+    function wrapBalanced(ctx, para, width, max) {
+      const ls = wrapLines(ctx, para, width, max);
+      const short = () => ls.length > 1 && ctx.measureText(ls[ls.length - 1]).width < width * 0.24;
+      for (let k = 0; k < 3 && short(); k++) {
+        const prev = ls[ls.length - 2];
+        const toks = zhSeg && /[⺀-鿿]/.test(prev) ? [...zhSeg.segment(prev)].map((x) => x.segment) : prev.split(/(?<=\s)/);
+        if (toks.length < 3) break;
+        // 挪完上一行要还剩九成宽，否则改成只挪一个字（中文）或放弃
+        const take = (arr) => {
+          let mv = arr.pop();
+          // 标点不放在行首：连同前面的词一起挪
+          while (/^[。，、！？；：」』）)”’》.,!?;:\s]+$/.test(mv) && arr.length > 2) mv = arr.pop() + mv;
+          return [arr.join("").trimEnd(), mv];
+        };
+        let [rest, mv] = take([...toks]);
+        if (ctx.measureText(rest).width < width * 0.9 && /[⺀-鿿]/.test(prev)) [rest, mv] = take(Array.from(prev));
+        if (ctx.measureText(rest).width < width * 0.86) break;
+        ls[ls.length - 2] = rest;
+        ls[ls.length - 1] = mv.trimStart() + (/[⺀-鿿]/.test(mv) ? "" : " ") + ls[ls.length - 1];
+      }
+      return ls;
+    }
     function wrapPara(ctx, text, width, max) {
       const out = [];
       for (const para of text.split("\n")) {
         if (!para.trim()) out.push("");
-        else out.push(...wrapLines(ctx, para, width, max));
+        else out.push(...wrapBalanced(ctx, para, width, max));
         if (out.length >= max) break;
       }
       return out.slice(0, max);
@@ -2226,19 +2257,37 @@ ${mid ? `<div class="pn">${mid}</div>` : ""}<div class="pn">${labelHtml(r, p.n)}
       const X = LW + 92, W = 1200 - X - 56;
       const whyH = why.length ? 34 + why.length * 22 : 0;
       const top = 78, bottom = 548 - whyH - (why.length ? 18 : 0);
-      let fs = 40, lines;
+      // 中文正文：字号上限小一点、行距大一点、字距略松，读起来不挤
+      const cjk = /[\u4e00-\u9fff]/.test(text);
+      const LH = cjk ? 1.62 : 1.42;
+      const ls = (f) => (ctx.letterSpacing = cjk ? `${(f * 0.04).toFixed(1)}px` : "0px");
+      let fs = cjk ? 36 : 40, lines;
       do {
         ctx.font = `400 ${fs}px ${FUI}`;
-        lines = wrapPara(ctx, text, W, 40);
-      } while (lines.length * fs * 1.42 > bottom - top && (fs -= 2) >= 22);
-      const lh = fs * 1.42;
+        ls(fs);
+        lines = wrapPara(ctx, text, cjk ? W - fs * 0.6 : W, 40);
+      } while (lines.length * fs * LH > bottom - top && (fs -= 2) >= 22);
+      ctx.letterSpacing = "0px";
+      const lh = fs * LH;
       const y0 = Math.max(top, Math.round(top + (bottom - top - lines.length * lh) / 2));
       ctx.fillStyle = "#1f7a5c";
       ctx.font = `700 86px Georgia, serif`;
       ctx.fillText("“", LW + 40, y0 + 56);
       ctx.fillStyle = "#0f1012";
       ctx.font = `400 ${fs}px ${FUI}`;
-      lines.forEach((l, i) => ctx.fillText(l, X, y0 + fs + i * lh));
+      ls(fs);
+      // 中文两端对齐：除了段落最后一行，每行都撑到同一宽度，右边不再参差
+      const base = cjk ? fs * 0.04 : 0;
+      const last = (i) => i === lines.length - 1 || !lines[i + 1];
+      const full = cjk ? Math.max(0, ...lines.map((l, i) => (last(i) ? 0 : ctx.measureText(l).width))) : 0;
+      lines.forEach((l, i) => {
+        const n = Array.from(l).length;
+        const extra = cjk && !last(i) && n > 1 ? (full - ctx.measureText(l).width) / (n - 1) : 0;
+        if (extra > 0 && extra < fs * 0.2) ctx.letterSpacing = `${(base + extra).toFixed(2)}px`;
+        ctx.fillText(l, X, y0 + fs + i * lh);
+        ls(fs);
+      });
+      ctx.letterSpacing = "0px";
       if (why.length) {
         const by = 548 - whyH;
         ctx.fillStyle = "#e6eaee";
