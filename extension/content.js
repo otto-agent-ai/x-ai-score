@@ -112,7 +112,7 @@
       gP: "A Christmas greeting in the voice of their recent posts. See how close it gets.", gPMe: "A Christmas greeting in the voice of your recent posts. Post it if you like it.", gGo: "Write one", gWait: "Getting their voice right…", gWaitMe: "Getting your voice right…",
       gAi: "AI imitation", gAiThem: "Not written by them", gAiMe: "Based on your recent posts", gCopy: "Copy", gShare: "Share greeting", gAgain: "Another", gPost: "Use in a post", gCopied: "Copied",
       gNeedLlm: "This card needs an AI model to write. Set one up to use it.", gSetup: "Set up", gErr: "Couldn't write one. Try again.", gFew: "Too few text posts to learn their voice.",
-      gNote: (h) => `(AI imitation of @${h}'s voice. Not written by them.)`, gShareK: (h) => `I asked AI to imitate @${h}`, gShareKMe: "I asked AI to imitate me", gShareT: "If they wrote\na Christmas\ngreeting", gShareTMe: "If I wrote\na Christmas\ngreeting",
+      gNote: (h) => `(AI imitation of @${h}'s voice. Not written by them.)`, gShareK: (h) => `I asked AI to imitate @${h}`, gShareKMe: "I asked AI to imitate me", gShareT: "If they wrote a\nChristmas greeting", gShareTMe: "If I wrote a\nChristmas greeting",
       gShareAi: (h) => `AI imitation of @${h}'s voice. Not written by them.`, gShareAiMe: "AI imitation of my voice. Not written by me.", gStamp: "HOLIDAY EDITION",
       noPosts: "No posts found on this page. Open settings and tap “Copy diagnostics”.", diag: "Copy diagnostics", diagOk: "Diagnostics copied. Paste it to us (no post text, no key).", prov: "local · model checking",
       failed: "Couldn't score this one", failedP: "The request timed out, or the provider declined this content.", retry: "Retry", useLocal: "Use local rules",
@@ -1837,7 +1837,7 @@ ${mid ? `<div class="pn">${mid}</div>` : ""}<div class="pn">${labelHtml(r, p.n)}
       return `<div class="lh"><b>${esc(T.pLabel)}</b><span>${esc(T.pLabelNote(n))}</span></div><div class="stack">${bar}</div><div class="leg">${leg}</div>`;
     }
 
-    // ---------- 分享图：1200×675，正好是 X 帖子里图片的比例 ----------
+    // ---------- 分享图：1200×675，正好是 X 帖子里图片的比例（手机信息流里只有约 330pt 宽，关键信息要大） ----------
     const SHARE_BG = [["#2cc4b3", "#0b7268"], ["#9fd65a", "#4e7a16"], ["#f0b400", "#8a6a00"], ["#ffa24d", "#a8520a"], ["#ff5c8a", "#a3123f"]];
     const FUI = '"XAI Outfit", -apple-system, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif';
     const FNUM = '"XAI Barlow", "Barlow Condensed", "DIN Condensed", system-ui, sans-serif';
@@ -1883,6 +1883,65 @@ ${mid ? `<div class="pn">${mid}</div>` : ""}<div class="pn">${labelHtml(r, p.n)}
       ctx.beginPath();
       ctx.roundRect(x, y, w, h, r);
     }
+    // ---------- v2：手机信息流里也看得清（头像、名字、结论放大） ----------
+    // 1200×675 在手机上大约只显示 330px 宽（缩到 0.27 倍），所以关键字号都按「缩小后 ≥ 11px」来定
+    function fitFont(ctx, text, weight, size, min, width, fam = FUI) {
+      ctx.font = `${weight} ${size}px ${fam}`;
+      while (ctx.measureText(text).width > width && size > min) ctx.font = `${weight} ${(size -= 2)}px ${fam}`;
+      return size;
+    }
+    // 大头像：白色描边 + 浅色投影，没有头像时画一个半透明圆
+    function bigAvatar(ctx, avatar, cx, cy, r) {
+      ctx.save();
+      ctx.shadowColor = "rgba(0,0,0,.22)";
+      ctx.shadowBlur = 24;
+      ctx.shadowOffsetY = 6;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r + 6, 0, Math.PI * 2);
+      ctx.fillStyle = "#fff";
+      ctx.fill();
+      ctx.restore();
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(255,255,255,.35)";
+      ctx.fill();
+      if (avatar) {
+        ctx.clip();
+        ctx.drawImage(avatar, cx - r, cy - r, r * 2, r * 2);
+      }
+      ctx.restore();
+    }
+    // 名字 + @handle，名字太长就缩小，最小 34px
+    function bigName(ctx, name, handle, x, y, width) {
+      ctx.fillStyle = "#fff";
+      ctx.textBaseline = "alphabetic";
+      const nm = name || handle;
+      const ns = fitFont(ctx, nm, 600, 58, 34, width);
+      ctx.fillText(wrapLines(ctx, nm, width, 1)[0] ?? handle, x, y);
+      ctx.font = `500 28px ${FUI}`;
+      ctx.globalAlpha = 0.85;
+      ctx.fillText(wrapLines(ctx, "@" + handle, width, 1)[0], x, y + 44);
+      ctx.globalAlpha = 1;
+      return ns;
+    }
+    function footer(ctx, logoBmp, x, y, tail, right, rx) {
+      if (logoBmp) ctx.drawImage(logoBmp, x, y - 26, 34, 34);
+      ctx.fillStyle = "#0f1012";
+      ctx.font = `600 20px ${FUI}`;
+      ctx.fillText(T.app, x + 44, y);
+      const bw = ctx.measureText(T.app).width;
+      ctx.fillStyle = "#536471";
+      ctx.font = `400 20px ${FUI}`;
+      ctx.fillText(" · " + tail, x + 44 + bw, y);
+      if (right) {
+        ctx.textAlign = "right";
+        ctx.font = `400 16px ${FUI}`;
+        ctx.fillText(right, rx, y);
+        ctx.textAlign = "left";
+      }
+    }
+
     async function drawShare(handle, p) {
       const r = p.result;
       const lv = lvOf(r.score);
@@ -1893,151 +1952,123 @@ ${mid ? `<div class="pn">${mid}</div>` : ""}<div class="pn">${labelHtml(r, p.n)}
       c.height = 1350;
       const ctx = c.getContext("2d");
       ctx.scale(2, 2);
-      // 左半边：称号和分数，颜色跟着称号走
-      const g = ctx.createLinearGradient(0, 0, 330, 675);
+      const LW = 520;
+      const g = ctx.createLinearGradient(0, 0, 360, 675);
       g.addColorStop(0, SHARE_BG[lv][0]);
       g.addColorStop(1, SHARE_BG[lv][1]);
       ctx.fillStyle = g;
-      ctx.fillRect(0, 0, 470, 675);
+      ctx.fillRect(0, 0, LW, 675);
       ctx.fillStyle = "#fff";
-      ctx.fillRect(470, 0, 730, 675);
-      // 头像和名字
-      ctx.save();
-      ctx.beginPath();
-      ctx.arc(72, 76, 28, 0, Math.PI * 2);
-      ctx.fillStyle = "rgba(255,255,255,.35)";
-      ctx.fill();
-      if (avatar) {
-        ctx.clip();
-        ctx.drawImage(avatar, 44, 48, 56, 56);
-      }
-      ctx.restore();
-      ctx.strokeStyle = "rgba(255,255,255,.6)";
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.arc(72, 76, 29.5, 0, Math.PI * 2);
-      ctx.stroke();
+      ctx.fillRect(LW, 0, 1200 - LW, 675);
+      // 左：大头像 + 名字 + 称号 + 分数
+      bigAvatar(ctx, avatar, 144, 150, 96);
+      bigName(ctx, p.name, handle, 48, 318, LW - 90);
       ctx.fillStyle = "#fff";
-      ctx.textBaseline = "alphabetic";
-      ctx.font = `600 20px ${FUI}`;
-      ctx.fillText(wrapLines(ctx, p.name, 320, 1)[0] ?? handle, 116, 72);
-      ctx.font = `400 16px ${FUI}`;
-      ctx.globalAlpha = 0.8;
-      ctx.fillText("@" + handle, 116, 96);
-      ctx.font = `400 18px ${FUI}`;
-      ctx.fillText(T.pShareWho(handle), 44, 396);
-      ctx.globalAlpha = 1;
       const title = T.titles[lv][0];
-      let size = LANG === "zh" ? 104 : 80;
-      ctx.font = `600 ${size}px ${FUI}`;
-      while (ctx.measureText(title).width > 390 && size > 44) ctx.font = `600 ${(size -= 4)}px ${FUI}`;
-      const tl = wrapLines(ctx, title, 390, 2);
-      tl.forEach((l, i) => ctx.fillText(l, 42, 520 - (tl.length - 1 - i) * size * 0.95));
-      ctx.font = `600 88px ${FNUM}`;
-      ctx.fillText(String(r.score), 44, 632);
+      const ts = fitFont(ctx, title, 600, LANG === "zh" ? 92 : 78, 48, LW - 90);
+      ctx.fillText(title, 46, 470);
+      ctx.font = `600 168px ${FNUM}`;
+      ctx.fillText(String(r.score), 44, 636);
       const nw = ctx.measureText(String(r.score)).width;
-      ctx.font = `400 18px ${FUI}`;
-      ctx.globalAlpha = 0.85;
-      ctx.fillText(T.pAvg, 44 + nw + 14, 628);
+      ctx.font = `500 24px ${FUI}`;
+      ctx.globalAlpha = 0.9;
+      const al = wrapLines(ctx, T.pAvg, 150, 2);
+      al.forEach((l, i) => ctx.fillText(l, 44 + nw + 16, 630 - (al.length - 1 - i) * 30));
       ctx.globalAlpha = 1;
-      // 右半边：标签、点评、配料表
-      const X = 514, W = 642;
+      // 右：标签、点评、配料表（点开大图再看的细节）
+      const X = 572, W = 1200 - X - 48;
       const roast = r.roast || T.titles[lv][2];
-      ctx.font = `400 21px ${FUI}`;
-      const lines = wrapLines(ctx, roast, W - 34, 3);
-      const tagsOk = r.tags.filter((t) => T.tags[t]);
-      const boxH = 110 + Math.ceil(r.ingredients.length / 2) * 42 + 12;
-      // 右半边内容整体在署名上方垂直居中
-      let y = Math.max(festive() ? 72 : 44, Math.round((604 - ((tagsOk.length ? 66 : 0) + lines.length * 31 + 26 + boxH)) / 2));
-      // 标签：浅色底 + 白色圆里的小图标
+      ctx.font = `400 28px ${FUI}`;
+      const lines = wrapLines(ctx, roast, W - 46, 3);
+      const tagsOk = r.tags.filter((t) => T.tags[t]).slice(0, 3);
+      const ing = r.ingredients.slice(0, 4);
+      const boxH = 120 + Math.ceil(ing.length / 2) * 50 + 8;
+      let y = Math.max(festive() ? 70 : 48, Math.round((590 - ((tagsOk.length ? 80 : 0) + lines.length * 40 + 30 + boxH)) / 2));
       const mix = (hex, to, k) => "#" + [1, 3, 5].map((i) => Math.round(parseInt(hex.slice(i, i + 2), 16) * k + to * (1 - k)).toString(16).padStart(2, "0")).join("");
       let x = X;
       for (const t of tagsOk) {
         const [emo, col] = TAG_META[t];
-        ctx.font = `500 18px ${FUI}`;
-        const w = ctx.measureText(T.tags[t]).width + 63;
+        ctx.font = `500 24px ${FUI}`;
+        const w = ctx.measureText(T.tags[t]).width + 78;
         if (x + w > X + W) break;
         ctx.fillStyle = mix(col, 255, 0.11);
-        rr(ctx, x, y, w, 44, 22);
+        rr(ctx, x, y, w, 56, 28);
         ctx.fill();
         ctx.fillStyle = "#fff";
         ctx.beginPath();
-        ctx.arc(x + 22, y + 22, 16, 0, Math.PI * 2);
+        ctx.arc(x + 28, y + 28, 21, 0, Math.PI * 2);
         ctx.fill();
-        ctx.font = `18px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif`;
+        ctx.font = `23px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif`;
         ctx.textAlign = "center";
         ctx.fillStyle = "#0f1012";
-        ctx.fillText(emo, x + 22, y + 28.5);
+        ctx.fillText(emo, x + 28, y + 36);
         ctx.textAlign = "left";
-        ctx.font = `500 18px ${FUI}`;
+        ctx.font = `500 24px ${FUI}`;
         ctx.fillStyle = mix(col, 15, 0.62);
-        ctx.fillText(T.tags[t], x + 47, y + 28.5);
-        x += w + 8;
+        ctx.fillText(T.tags[t], x + 58, y + 37);
+        x += w + 10;
       }
-      if (tagsOk.length) y += 66;
+      if (tagsOk.length) y += 80;
       ctx.fillStyle = "#3b8bf6";
-      ctx.font = `700 54px Georgia, serif`;
-      ctx.fillText("“", X, y + 40);
+      ctx.font = `700 66px Georgia, serif`;
+      ctx.fillText("“", X - 2, y + 48);
       ctx.fillStyle = "#0f1012";
-      ctx.font = `400 21px ${FUI}`;
-      lines.forEach((l, i) => ctx.fillText(l, X + 34, y + 24 + i * 31));
-      y += lines.length * 31 + 26;
-      // 配料表：一条比例条 + 两列图例
+      ctx.font = `400 28px ${FUI}`;
+      lines.forEach((l, i) => ctx.fillText(l, X + 44, y + 30 + i * 40));
+      y += lines.length * 40 + 30;
       ctx.fillStyle = "#f6f7f9";
-      rr(ctx, X, y, W, boxH, 22);
+      rr(ctx, X, y, W, boxH, 24);
       ctx.fill();
       ctx.fillStyle = "#0f1012";
-      ctx.font = `600 22px ${FUI}`;
-      ctx.fillText(T.pLabel, X + 24, y + 42);
+      ctx.font = `600 26px ${FUI}`;
+      ctx.fillText(T.pLabel, X + 26, y + 46);
       ctx.fillStyle = "#536471";
-      ctx.font = `400 15px ${FUI}`;
+      ctx.font = `400 17px ${FUI}`;
       ctx.textAlign = "right";
-      ctx.fillText(T.pLabelNote(p.n), X + W - 24, y + 41);
+      ctx.fillText(T.pLabelNote(p.n), X + W - 26, y + 45);
       ctx.textAlign = "left";
-      const cols = ingColors(r.ingredients);
-      const bw = W - 48 - 4 * (r.ingredients.length - 1);
-      let bx = X + 24;
-      r.ingredients.forEach((it, i) => {
-        const w = Math.max(10, (bw * it.pct) / 100);
-        const first = i === 0, last = i === r.ingredients.length - 1;
+      const cols = ingColors(r.ingredients).slice(0, 4);
+      const bw = W - 52 - 4 * (ing.length - 1);
+      const tot = ing.reduce((s, it) => s + it.pct, 0) || 1;
+      let bx = X + 26;
+      ing.forEach((it, i) => {
+        const w = Math.max(12, (bw * it.pct) / tot);
+        const first = i === 0, last = i === ing.length - 1;
         ctx.fillStyle = cols[i];
         ctx.beginPath();
-        ctx.roundRect(bx, y + 62, Math.min(w, X + W - 24 - bx), 24, [first ? 12 : 7, last ? 12 : 7, last ? 12 : 7, first ? 12 : 7]);
+        ctx.roundRect(bx, y + 66, Math.min(w, X + W - 26 - bx), 30, [first ? 15 : 7, last ? 15 : 7, last ? 15 : 7, first ? 15 : 7]);
         ctx.fill();
         bx += w + 4;
       });
-      const colW = (W - 48 - 36) / 2;
-      r.ingredients.forEach((it, i) => {
-        const lx = X + 24 + (i % 2) * (colW + 36), ly = y + 110 + Math.floor(i / 2) * 42;
+      const colW = (W - 52 - 36) / 2;
+      ing.forEach((it, i) => {
+        const lx = X + 26 + (i % 2) * (colW + 36), ly = y + 122 + Math.floor(i / 2) * 50;
         ctx.fillStyle = cols[i];
-        rr(ctx, lx, ly + 3, 13, 13, 4);
+        rr(ctx, lx, ly + 3, 16, 16, 5);
         ctx.fill();
         ctx.fillStyle = "#0f1012";
-        ctx.font = `400 18px ${FUI}`;
-        ctx.fillText(wrapLines(ctx, it.name, colW - 90, 1)[0], lx + 22, ly + 16);
+        ctx.font = `400 22px ${FUI}`;
+        ctx.font = `600 34px ${FNUM}`;
+        const numW = ctx.measureText(String(it.pct)).width + 24;
+        ctx.font = `400 22px ${FUI}`;
+        ctx.fillText(wrapLines(ctx, it.name, colW - 26 - numW - 10, 1)[0], lx + 26, ly + 19);
         ctx.textAlign = "right";
         ctx.fillStyle = "#536471";
-        ctx.font = `500 17px ${FNUM}`;
-        ctx.fillText("%", lx + colW, ly + 18);
+        ctx.font = `500 20px ${FNUM}`;
+        ctx.fillText("%", lx + colW, ly + 21);
         const pw = ctx.measureText("%").width;
         ctx.fillStyle = "#0f1012";
-        ctx.font = `600 28px ${FNUM}`;
-        ctx.fillText(String(it.pct), lx + colW - pw - 2, ly + 18);
+        ctx.font = `600 34px ${FNUM}`;
+        ctx.fillText(String(it.pct), lx + colW - pw - 2, ly + 21);
         ctx.textAlign = "left";
       });
-      // 底部署名
-      if (logoBmp) ctx.drawImage(logoBmp, X, 626, 28, 28);
-      ctx.fillStyle = "#0f1012";
-      ctx.font = `600 15px ${FUI}`;
-      ctx.fillText(T.app, X + 38, 646);
-      const bw2 = ctx.measureText(T.app).width;
-      ctx.fillStyle = "#536471";
-      ctx.font = `400 15px ${FUI}`;
-      ctx.fillText(" · " + T.pShareTail, X + 38 + bw2, 646);
+      ctx.fillStyle = "#8b98a5";
+      ctx.font = `400 16px ${FUI}`;
       ctx.textAlign = "right";
-      ctx.fillText(r.source === "llm" ? T.pBy(prettyModel(r.model)) : T.pByLocal, X + W, 646);
+      ctx.fillText(r.source === "llm" ? T.pBy(prettyModel(r.model)) : T.pByLocal, X + W - 4, y + boxH + 30);
       ctx.textAlign = "left";
-      if (festive()) festShare(ctx);
+      footer(ctx, logoBmp, X, 640, T.pShareTail);
+      if (festive()) festShare(ctx, LW);
       return c;
     }
     // ---------- 圣诞装饰（画在分享图上） ----------
@@ -2143,16 +2174,15 @@ ${mid ? `<div class="pn">${mid}</div>` : ""}<div class="pn">${labelHtml(r, p.n)}
       ctx.restore();
     }
     // 成分报告分享图上的圣诞装饰
-    function festShare(ctx) {
-      [[236, 214, 16, 0.6], [60, 250, 26, 0.7], [410, 300, 24, 0.6], [150, 150, 14, 0.6], [40, 140, 18, 0.7], [200, 120, 20, 0.55], [300, 330, 14, 0.6], [110, 320, 12, 0.5]].forEach(([x, y, w, a]) => xFlake(ctx, x, y, w, a));
-      xTree(ctx, 362, 528, 96);
-      xGift(ctx, 300, 618, 40, "#1f7a5c");
-      xGift(ctx, 336, 628, 30, "#3b8bf6");
-      xHill(ctx, 470);
-      xHat(ctx, 30, 36, 50);
-      xStamp(ctx, 440, 132);
-      xLights(ctx, 0, 1200);
+    function festShare(ctx, LW) {
+      [[300, 70, 22, 0.6], [440, 210, 26, 0.6], [470, 380, 18, 0.5], [270, 200, 14, 0.55], [400, 120, 14, 0.5], [330, 400, 12, 0.5]].forEach(([x, y, w, a]) => xFlake(ctx, x, y, w, a));
+      xTree(ctx, 418, 540, 84);
+      xHill(ctx, LW, 675, 30);
+      xHat(ctx, 50, 40, 120);
+      xStamp(ctx, LW - 24, 34);
+      xLights(ctx, LW, 1200 - LW);
     }
+
     function wrapPara(ctx, text, width, max) {
       const out = [];
       for (const para of text.split("\n")) {
@@ -2171,8 +2201,8 @@ ${mid ? `<div class="pn">${mid}</div>` : ""}<div class="pn">${labelHtml(r, p.n)}
       c.height = 1350;
       const ctx = c.getContext("2d");
       ctx.scale(2, 2);
-      const LW = 400;
-      const g = ctx.createLinearGradient(0, 0, 260, 675);
+      const LW = 480;
+      const g = ctx.createLinearGradient(0, 0, 300, 675);
       g.addColorStop(0, "#2a9470");
       g.addColorStop(0.55, "#1f7a5c");
       g.addColorStop(1, "#14533f");
@@ -2180,92 +2210,57 @@ ${mid ? `<div class="pn">${mid}</div>` : ""}<div class="pn">${labelHtml(r, p.n)}
       ctx.fillRect(0, 0, LW, 675);
       ctx.fillStyle = "#fff";
       ctx.fillRect(LW, 0, 1200 - LW, 675);
-      [[330, 170, 28, 0.75], [60, 200, 22, 0.65], [200, 250, 14, 0.6], [340, 300, 18, 0.6], [120, 330, 24, 0.55], [250, 130, 16, 0.6], [160, 150, 12, 0.5]].forEach(([x, y, w, a]) => xFlake(ctx, x, y, w, a));
-      // 头像和名字
-      ctx.save();
-      ctx.beginPath();
-      ctx.arc(68, 76, 28, 0, Math.PI * 2);
-      ctx.fillStyle = "rgba(255,255,255,.35)";
-      ctx.fill();
-      if (avatar) {
-        ctx.clip();
-        ctx.drawImage(avatar, 40, 48, 56, 56);
-      }
-      ctx.restore();
-      ctx.strokeStyle = "rgba(255,255,255,.6)";
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.arc(68, 76, 29.5, 0, Math.PI * 2);
-      ctx.stroke();
-      xHat(ctx, 26, 36, 50);
-      ctx.fillStyle = "#fff";
-      ctx.textBaseline = "alphabetic";
-      ctx.font = `600 20px ${FUI}`;
-      ctx.fillText(wrapLines(ctx, p.name, 260, 1)[0] ?? handle, 112, 72);
-      ctx.font = `400 16px ${FUI}`;
-      ctx.globalAlpha = 0.8;
-      ctx.fillText("@" + handle, 112, 96);
-      ctx.globalAlpha = 1;
+      [[400, 80, 26, 0.7], [300, 60, 16, 0.55], [430, 230, 18, 0.6], [330, 180, 12, 0.5], [440, 400, 22, 0.55], [380, 330, 14, 0.5]].forEach(([x, y, w, a]) => xFlake(ctx, x, y, w, a));
+      // 左：大头像（戴圣诞帽）+ 名字 + 一句话说明这是什么
+      bigAvatar(ctx, avatar, 144, 154, 100);
+      xHat(ctx, 44, 40, 124);
+      bigName(ctx, p.name, handle, 48, 326, LW - 80);
       const tl = (me ? T.gShareTMe : T.gShareT).split("\n");
-      const ts = LANG === "zh" ? 54 : 42;
-      const ty = 590 - (tl.length - 1) * ts * 1.1;
-      ctx.font = `400 18px ${FUI}`;
-      ctx.globalAlpha = 0.9;
-      ctx.fillText(me ? T.gShareKMe : T.gShareK(handle), 40, ty - ts - 6);
-      ctx.globalAlpha = 1;
-      xTree(ctx, 300, 556, 84);
+      const ts = LANG === "zh" ? 50 : 42;
       ctx.fillStyle = "#fff";
       ctx.font = `600 ${ts}px ${FUI}`;
-      tl.forEach((l, i) => ctx.fillText(l, 38, ty + i * ts * 1.1));
-      xHill(ctx, LW);
-      // 右边：祝福正文
-      const X = LW + 100, W = 1200 - X - 60;
-      let fs = 26, lines;
+      tl.forEach((l, i) => ctx.fillText(l, 46, 470 + i * ts * 1.16));
+      xTree(ctx, 372, 548, 78);
+      xHill(ctx, LW, 675, 30);
+      // 右：祝福正文，字号按长度自动选，尽量大
+      const X = LW + 92, W = 1200 - X - 56;
+      const whyH = why.length ? 34 + why.length * 22 : 0;
+      const top = 78, bottom = 548 - whyH - (why.length ? 18 : 0);
+      let fs = 40, lines;
       do {
         ctx.font = `400 ${fs}px ${FUI}`;
         lines = wrapPara(ctx, text, W, 40);
-      } while (lines.length * fs * 1.5 > (why.length ? 440 - (30 + why.length * 20) : 400) && (fs -= 2) >= 15);
-      const lh = fs * 1.5;
-      // 「为什么这像 TA」放在最底部（AI 说明上方），小号灰字、不加底色，正文才是主角
-      const bh = why.length ? 30 + why.length * 20 : 0;
-      const avail = why.length ? 440 - bh : 430;
-      const y0 = Math.max(why.length ? 80 : 96, Math.round((why.length ? 80 : 96) + (avail - lines.length * lh) / 2));
+      } while (lines.length * fs * 1.42 > bottom - top && (fs -= 2) >= 22);
+      const lh = fs * 1.42;
+      const y0 = Math.max(top, Math.round(top + (bottom - top - lines.length * lh) / 2));
       ctx.fillStyle = "#1f7a5c";
-      ctx.font = `700 72px Georgia, serif`;
-      ctx.fillText("“", LW + 50, y0 + 44);
+      ctx.font = `700 86px Georgia, serif`;
+      ctx.fillText("“", LW + 40, y0 + 56);
       ctx.fillStyle = "#0f1012";
       ctx.font = `400 ${fs}px ${FUI}`;
       lines.forEach((l, i) => ctx.fillText(l, X, y0 + fs + i * lh));
       if (why.length) {
-        const by = 546 - bh;
+        const by = 548 - whyH;
         ctx.fillStyle = "#e6eaee";
-        ctx.fillRect(LW + 50, by, 1200 - LW - 110, 1);
+        ctx.fillRect(LW + 40, by, 1200 - LW - 96, 1);
         ctx.fillStyle = "#8b98a5";
-        ctx.font = `500 12px ${FUI}`;
-        ctx.fillText(me ? T.gWhyMe : T.gWhy, LW + 50, by + 22);
-        ctx.font = `400 13px ${FUI}`;
-        why.forEach((w, i) => ctx.fillText("· " + (wrapLines(ctx, w, 1200 - LW - 130, 1)[0] ?? ""), LW + 50, by + 42 + i * 20));
+        ctx.font = `500 14px ${FUI}`;
+        ctx.fillText(me ? T.gWhyMe : T.gWhy, LW + 40, by + 24);
+        ctx.font = `400 15px ${FUI}`;
+        why.forEach((w, i) => ctx.fillText("· " + (wrapLines(ctx, w, 1200 - LW - 120, 1)[0] ?? ""), LW + 40, by + 46 + i * 22));
       }
-      // 去不掉的「AI 模仿」说明
-      ctx.font = `400 17px ${FUI}`;
       const note = "🤖 " + (me ? T.gShareAiMe : T.gShareAi(handle));
-      const nw = ctx.measureText(note).width + 28;
+      fitFont(ctx, note, 500, 21, 15, 1200 - LW - 40 - 56 - 32);
+      const nw = ctx.measureText(note).width + 32;
       ctx.fillStyle = "#fff4d6";
-      rr(ctx, LW + 50, 560, nw, 38, 12);
+      rr(ctx, LW + 40, 562, nw, 44, 14);
       ctx.fill();
       ctx.fillStyle = "#8a5a00";
-      ctx.fillText(note, LW + 64, 585);
-      if (logoBmp) ctx.drawImage(logoBmp, LW + 50, 620, 28, 28);
-      ctx.fillStyle = "#0f1012";
-      ctx.font = `600 15px ${FUI}`;
-      ctx.fillText(T.app, LW + 88, 640);
-      const bw = ctx.measureText(T.app).width;
-      ctx.fillStyle = "#536471";
-      ctx.font = `400 15px ${FUI}`;
-      ctx.fillText(" · " + T.gTry, LW + 88 + bw, 640);
-      xGift(ctx, 1040, 596, 52, "#e0304a");
-      xGift(ctx, 1088, 610, 40, "#1f7a5c");
-      xGift(ctx, 1124, 614, 36, "#3b8bf6");
+      ctx.fillText(note, LW + 56, 591);
+      footer(ctx, logoBmp, LW + 40, 652, T.gTry);
+      xGift(ctx, 1042, 612, 46, "#e0304a");
+      xGift(ctx, 1086, 620, 38, "#1f7a5c");
+      xGift(ctx, 1122, 624, 34, "#3b8bf6");
       xLights(ctx, LW, 1200 - LW);
       return c;
     }
